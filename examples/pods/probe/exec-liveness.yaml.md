@@ -1,0 +1,27 @@
+# pods/probe/exec-liveness.yaml
+
+> Source: [https://kubernetes.io/examples/pods/probe/exec-liveness.yaml](https://kubernetes.io/examples/pods/probe/exec-liveness.yaml) · example file from the Kubernetes docs (content/en/examples)
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    test: liveness
+  name: liveness-exec
+spec:
+  containers:
+  - name: liveness
+    image: registry.k8s.io/busybox:1.27.2
+    args:
+    - /bin/sh
+    - -c
+    - touch /tmp/healthy; sleep 30; rm -f /tmp/healthy; sleep 600
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+```

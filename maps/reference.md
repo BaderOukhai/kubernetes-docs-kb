@@ -1,0 +1,1046 @@
+# Carte détaillée : Reference
+
+> Généré depuis kubernetes/website (0458d99, 2026-12-01) · Kubernetes v1.37. Ne pas modifier à la main.
+
+Exact : champs d'API, options de kubectl et des binaires, labels, ports, glossaire.
+
+Chaque ligne : chemin de la page dans la base — titre — description officielle.
+
+- `docs/reference/_index.md` — **Reference** (page d'accueil de la section)
+- **API Overview** (`docs/reference/using-api/_index.md`, 8 pages)
+  - `docs/reference/using-api/declarative-validation.md` — **Declarative API Validation**
+  - `docs/reference/using-api/api-concepts.md` — **Kubernetes API Concepts**
+  - `docs/reference/using-api/server-side-apply.md` — **Server-Side Apply**
+  - `docs/reference/using-api/client-libraries.md` — **Client Libraries**
+  - `docs/reference/using-api/cel.md` — **Common Expression Language in Kubernetes**
+  - `docs/reference/using-api/deprecation-guide.md` — **Deprecated API Migration Guide**
+  - `docs/reference/using-api/health-checks.md` — **Kubernetes API health endpoints**
+- **API Access Control** (`docs/reference/access-authn-authz/_index.md`, 19 pages)
+  - `docs/reference/access-authn-authz/authentication.md` — **Authenticating**
+  - `docs/reference/access-authn-authz/bootstrap-tokens.md` — **Authenticating with Bootstrap Tokens**
+  - `docs/reference/access-authn-authz/authorization.md` — **Authorization** — Details of Kubernetes authorization mechanisms and supported authorization modes.
+  - `docs/reference/access-authn-authz/rbac.md` — **Using RBAC Authorization**
+  - `docs/reference/access-authn-authz/node.md` — **Using Node Authorization**
+  - `docs/reference/access-authn-authz/webhook.md` — **Webhook Mode**
+  - `docs/reference/access-authn-authz/abac.md` — **Using ABAC Authorization**
+  - `docs/reference/access-authn-authz/admission-controllers.md` — **Admission Control in Kubernetes**
+  - `docs/reference/access-authn-authz/extensible-admission-controllers.md` — **Dynamic Admission Control**
+  - `docs/reference/access-authn-authz/service-accounts-admin.md` — **Managing Service Accounts**
+  - `docs/reference/access-authn-authz/user-impersonation.md` — **User Impersonation**
+  - `docs/reference/access-authn-authz/certificate-signing-requests.md` — **Certificates and Certificate Signing Requests**
+  - `docs/reference/access-authn-authz/psp-to-pod-security-standards.md` — **Mapping PodSecurityPolicies to Pod Security Standards**
+  - `docs/reference/access-authn-authz/kubelet-authn-authz.md` — **Kubelet authentication/authorization**
+  - `docs/reference/access-authn-authz/kubelet-tls-bootstrapping.md` — **TLS bootstrapping**
+  - `docs/reference/access-authn-authz/manifest-admission-control.md` — **Manifest-Based Admission Control**
+  - `docs/reference/access-authn-authz/mutating-admission-policy.md` — **Mutating Admission Policy**
+  - `docs/reference/access-authn-authz/validating-admission-policy.md` — **Validating Admission Policy**
+- `docs/reference/deprecation-policy.md` — **Kubernetes Deprecation Policy**
+- **Well-Known Labels, Annotations and Taints** (`docs/reference/labels-annotations-taints/_index.md`, 2 pages)
+  - `docs/reference/labels-annotations-taints/audit-annotations.md` — **Audit Annotations**
+- **Kubernetes API** (`docs/reference/kubernetes-api/_index.md`, 162 pages)
+  - `docs/reference/kubernetes-api/group-versions.md` — **API Groups** — Kubernetes API groups and their served versions.
+  - **Admissionregistration** (`docs/reference/kubernetes-api/admissionregistration/_index.md`, 7 pages)
+    - `docs/reference/kubernetes-api/admissionregistration/mutating-admission-policy-v1.md` — **MutatingAdmissionPolicy** — MutatingAdmissionPolicy describes the definition of an admission mutation policy that mutates the object coming into admission chain.
+    - `docs/reference/kubernetes-api/admissionregistration/mutating-admission-policy-binding-v1.md` — **MutatingAdmissionPolicyBinding** — MutatingAdmissionPolicyBinding binds the MutatingAdmissionPolicy with parametrized resources. MutatingAdmissionPolicyBinding and the optional parameter…
+    - `docs/reference/kubernetes-api/admissionregistration/mutating-webhook-configuration-v1.md` — **MutatingWebhookConfiguration** — MutatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and may change the object.
+    - `docs/reference/kubernetes-api/admissionregistration/validating-admission-policy-v1.md` — **ValidatingAdmissionPolicy** — ValidatingAdmissionPolicy describes the definition of an admission validation policy that accepts or rejects an object without changing it.
+    - `docs/reference/kubernetes-api/admissionregistration/validating-admission-policy-binding-v1.md` — **ValidatingAdmissionPolicyBinding** — ValidatingAdmissionPolicyBinding binds the ValidatingAdmissionPolicy with paramerized resources. ValidatingAdmissionPolicyBinding and parameter CRDs together…
+    - `docs/reference/kubernetes-api/admissionregistration/validating-webhook-configuration-v1.md` — **ValidatingWebhookConfiguration** — ValidatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and object without changing it.
+  - **Apiextensions** (`docs/reference/kubernetes-api/apiextensions/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/apiextensions/custom-resource-definition-v1.md` — **CustomResourceDefinition** — CustomResourceDefinition represents a resource that should be exposed on the API server. Its name MUST be in the format &lt;.spec.name&gt;.&lt;.spec.group&gt;.
+  - **Apiregistration** (`docs/reference/kubernetes-api/apiregistration/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/apiregistration/api-service-v1.md` — **APIService** — APIService represents a server for a particular GroupVersion. Name must be &#34;version.group&#34;.
+  - **Apiserverinternal** (`docs/reference/kubernetes-api/apiserverinternal/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/apiserverinternal/storage-version-v1alpha1.md` — **StorageVersion** — Storage version of a specific resource.
+  - **Apps** (`docs/reference/kubernetes-api/apps/_index.md`, 6 pages)
+    - `docs/reference/kubernetes-api/apps/controller-revision-v1.md` — **ControllerRevision** — ControllerRevision implements an immutable snapshot of state data. Clients are responsible for serializing and deserializing the objects that contain their…
+    - `docs/reference/kubernetes-api/apps/daemon-set-v1.md` — **DaemonSet** — DaemonSet represents the configuration of a daemon set.
+    - `docs/reference/kubernetes-api/apps/deployment-v1.md` — **Deployment** — Deployment enables declarative updates for Pods and ReplicaSets.
+    - `docs/reference/kubernetes-api/apps/replica-set-v1.md` — **ReplicaSet** — ReplicaSet ensures that a specified number of pod replicas are running at any given time.
+    - `docs/reference/kubernetes-api/apps/stateful-set-v1.md` — **StatefulSet** — StatefulSet represents a set of pods with consistent identities. Identities are defined as: - Network: A single stable DNS and hostname. - Storage: As many…
+  - **Autoscaling** (`docs/reference/kubernetes-api/autoscaling/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/autoscaling/horizontal-pod-autoscaler-v2.md` — **HorizontalPodAutoscaler** — HorizontalPodAutoscaler is the configuration for a horizontal pod autoscaler, which automatically manages the replica count of any resource implementing the…
+  - **Batch** (`docs/reference/kubernetes-api/batch/_index.md`, 3 pages)
+    - `docs/reference/kubernetes-api/batch/cron-job-v1.md` — **CronJob** — CronJob represents the configuration of a single cron job.
+    - `docs/reference/kubernetes-api/batch/job-v1.md` — **Job** — Job represents the configuration of a single job.
+  - **Certificates** (`docs/reference/kubernetes-api/certificates/_index.md`, 4 pages)
+    - `docs/reference/kubernetes-api/certificates/certificate-signing-request-v1.md` — **CertificateSigningRequest** — CertificateSigningRequest objects provide a mechanism to obtain x509 certificates by submitting a certificate signing request, and having it asynchronously…
+    - `docs/reference/kubernetes-api/certificates/cluster-trust-bundle-v1.md` — **ClusterTrustBundle** — ClusterTrustBundle is a cluster-scoped container for X.509 trust anchors (root certificates). ClusterTrustBundle objects are considered to be readable by any…
+    - `docs/reference/kubernetes-api/certificates/pod-certificate-request-v1.md` — **PodCertificateRequest** — PodCertificateRequest encodes a pod requesting a certificate from a given signer. Kubelets use this API to implement podCertificate projected volumes
+  - **Coordination** (`docs/reference/kubernetes-api/coordination/_index.md`, 3 pages)
+    - `docs/reference/kubernetes-api/coordination/lease-v1.md` — **Lease** — Lease defines a lease concept.
+    - `docs/reference/kubernetes-api/coordination/lease-candidate-v1beta1.md` — **LeaseCandidate** — LeaseCandidate defines a candidate for a Lease object. Candidates are created such that coordinated leader election will pick the best leader from the list of…
+  - **Discovery** (`docs/reference/kubernetes-api/discovery/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/discovery/endpoint-slice-v1.md` — **EndpointSlice** — EndpointSlice represents a set of service endpoints. Most EndpointSlices are created by the EndpointSlice controller to represent the Pods selected by Service…
+  - **Events** (`docs/reference/kubernetes-api/events/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/events/event-v1.md` — **Event** — Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system. Events have a limited retention time and…
+  - **Core** (`docs/reference/kubernetes-api/core/_index.md`, 17 pages)
+    - `docs/reference/kubernetes-api/core/component-status-v1.md` — **ComponentStatus** — ComponentStatus (and ComponentStatusList) holds the cluster validation info. Deprecated: This API is deprecated in v1.19+
+    - `docs/reference/kubernetes-api/core/config-map-v1.md` — **ConfigMap** — ConfigMap holds configuration data for pods to consume.
+    - `docs/reference/kubernetes-api/core/endpoints-v1.md` — **Endpoints** — Endpoints is a collection of endpoints that implement the actual service. Example: Name: &#34;mysvc&#34;, Subsets: [ { Addresses: [{&#34;ip&#34;:…
+    - `docs/reference/kubernetes-api/core/event-v1.md` — **Event** — Event is a report of an event somewhere in the cluster. Events have a limited retention time and triggers and messages may evolve with time. Event consumers…
+    - `docs/reference/kubernetes-api/core/limit-range-v1.md` — **LimitRange** — LimitRange sets resource usage limits for each kind of resource in a Namespace.
+    - `docs/reference/kubernetes-api/core/namespace-v1.md` — **Namespace** — Namespace provides a scope for Names. Use of multiple namespaces is optional.
+    - `docs/reference/kubernetes-api/core/node-v1.md` — **Node** — Node is a worker node in Kubernetes. Each node will have a unique identifier in the cache (i.e. in etcd).
+    - `docs/reference/kubernetes-api/core/persistent-volume-v1.md` — **PersistentVolume** — PersistentVolume (PV) is a storage resource provisioned by an administrator. It is analogous to a node. More info:…
+    - `docs/reference/kubernetes-api/core/persistent-volume-claim-v1.md` — **PersistentVolumeClaim** — PersistentVolumeClaim is a user&#39;s request for and claim to a persistent volume
+    - `docs/reference/kubernetes-api/core/pod-v1.md` — **Pod** — Pod is a collection of containers that can run on a host. This resource is created by clients and scheduled onto hosts.
+    - `docs/reference/kubernetes-api/core/pod-template-v1.md` — **PodTemplate** — PodTemplate describes a template for creating copies of a predefined pod.
+    - `docs/reference/kubernetes-api/core/replication-controller-v1.md` — **ReplicationController** — ReplicationController represents the configuration of a replication controller.
+    - `docs/reference/kubernetes-api/core/resource-quota-v1.md` — **ResourceQuota** — ResourceQuota sets aggregate quota restrictions enforced per namespace
+    - `docs/reference/kubernetes-api/core/secret-v1.md` — **Secret** — Secret holds secret data of a certain type. The total bytes of the values in the Data field must be less than MaxSecretSize bytes.
+    - `docs/reference/kubernetes-api/core/service-v1.md` — **Service** — Service is a named abstraction of software service (for example, mysql) consisting of local port (for example 3306) that the proxy listens on, and the…
+    - `docs/reference/kubernetes-api/core/service-account-v1.md` — **ServiceAccount** — ServiceAccount binds together: * a name, understood by users, and perhaps by peripheral systems, for an identity * a principal that can be authenticated and…
+  - **Flowcontrol** (`docs/reference/kubernetes-api/flowcontrol/_index.md`, 3 pages)
+    - `docs/reference/kubernetes-api/flowcontrol/flow-schema-v1.md` — **FlowSchema** — FlowSchema defines the schema of a group of flows. Note that a flow is made up of a set of inbound API requests with similar attributes and is identified by a…
+    - `docs/reference/kubernetes-api/flowcontrol/priority-level-configuration-v1.md` — **PriorityLevelConfiguration** — PriorityLevelConfiguration represents the configuration of a priority level.
+  - **Lifecycle** (`docs/reference/kubernetes-api/lifecycle/_index.md`, 3 pages)
+    - `docs/reference/kubernetes-api/lifecycle/eviction-v1alpha1.md` — **Eviction** — Eviction initiates an eviction process, which should ideally result in a graceful eviction of a .spec.target (e.g. termination of a pod). The…
+    - `docs/reference/kubernetes-api/lifecycle/eviction-request-v1alpha1.md` — **EvictionRequest** — EvictionRequest defines a request that should ideally result in a graceful eviction of a .spec.target (e.g. termination of a pod). The…
+  - **Networking** (`docs/reference/kubernetes-api/networking/_index.md`, 6 pages)
+    - `docs/reference/kubernetes-api/networking/ip-address-v1.md` — **IPAddress** — IPAddress represents a single IP of a single IP Family. The object is designed to be used by APIs that operate on IP addresses. The object is used by the…
+    - `docs/reference/kubernetes-api/networking/ingress-v1.md` — **Ingress** — Ingress is a collection of rules that allow inbound connections to reach the endpoints defined by a backend. An Ingress can be configured to give services…
+    - `docs/reference/kubernetes-api/networking/ingress-class-v1.md` — **IngressClass** — IngressClass represents the class of the Ingress, referenced by the Ingress Spec. The `ingressclass.kubernetes.io/is-default-class` annotation can be used to…
+    - `docs/reference/kubernetes-api/networking/network-policy-v1.md` — **NetworkPolicy** — NetworkPolicy describes what network traffic is allowed for a set of Pods
+    - `docs/reference/kubernetes-api/networking/service-cidr-v1.md` — **ServiceCIDR** — ServiceCIDR defines a range of IP addresses using CIDR format (e.g. 192.168.0.0/24 or 2001:db2::/64). This range is used to allocate ClusterIPs to Service…
+  - **Node** (`docs/reference/kubernetes-api/node/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/node/runtime-class-v1.md` — **RuntimeClass** — RuntimeClass defines a class of container runtime supported in the cluster. The RuntimeClass is used to determine which container runtime is used to run all…
+  - **Policy** (`docs/reference/kubernetes-api/policy/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/policy/pod-disruption-budget-v1.md` — **PodDisruptionBudget** — PodDisruptionBudget is an object to define the max disruption that can be caused to a collection of pods
+  - **Rbac** (`docs/reference/kubernetes-api/rbac/_index.md`, 5 pages)
+    - `docs/reference/kubernetes-api/rbac/cluster-role-v1.md` — **ClusterRole** — ClusterRole is a cluster level, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding or ClusterRoleBinding.
+    - `docs/reference/kubernetes-api/rbac/cluster-role-binding-v1.md` — **ClusterRoleBinding** — ClusterRoleBinding references a ClusterRole, but not contain it. It can reference a ClusterRole in the global namespace, and adds who information via Subject.
+    - `docs/reference/kubernetes-api/rbac/role-v1.md` — **Role** — Role is a namespaced, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding.
+    - `docs/reference/kubernetes-api/rbac/role-binding-v1.md` — **RoleBinding** — RoleBinding references a role, but does not contain it. It can reference a Role in the same namespace or a ClusterRole in the global namespace. It adds who…
+  - **Resource** (`docs/reference/kubernetes-api/resource/_index.md`, 7 pages)
+    - `docs/reference/kubernetes-api/resource/device-class-v1.md` — **DeviceClass** — DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim…
+    - `docs/reference/kubernetes-api/resource/device-taint-rule-v1.md` — **DeviceTaintRule** — DeviceTaintRule adds one taint to all devices which match the selector. This has the same effect as if the taint was specified directly in the ResourceSlice…
+    - `docs/reference/kubernetes-api/resource/resource-claim-v1.md` — **ResourceClaim** — ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with…
+    - `docs/reference/kubernetes-api/resource/resource-claim-template-v1.md` — **ResourceClaimTemplate** — ResourceClaimTemplate is used to produce ResourceClaim objects.
+    - `docs/reference/kubernetes-api/resource/resource-pool-status-request-v1alpha3.md` — **ResourcePoolStatusRequest** — ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered…
+    - `docs/reference/kubernetes-api/resource/resource-slice-v1.md` — **ResourceSlice** — ResourceSlice represents one or more resources in a pool of similar resources, managed by a common driver. A pool may span more than one ResourceSlice, and…
+  - **Scheduling** (`docs/reference/kubernetes-api/scheduling/_index.md`, 5 pages)
+    - `docs/reference/kubernetes-api/scheduling/composite-pod-group-v1alpha3.md` — **CompositePodGroup** — CompositePodGroup represents a runtime instance of pod groups grouped together. CompositePodGroups are created by workload controllers (LWS, JobSet, etc...)…
+    - `docs/reference/kubernetes-api/scheduling/pod-group-v1beta1.md` — **PodGroup** — PodGroup represents a runtime instance of pods grouped together. PodGroups are created by workload controllers (Job, LWS, JobSet, etc...) from…
+    - `docs/reference/kubernetes-api/scheduling/priority-class-v1.md` — **PriorityClass** — PriorityClass defines mapping from a priority class name to the priority integer value. The value can be any valid integer.
+    - `docs/reference/kubernetes-api/scheduling/workload-v1beta1.md` — **Workload** — Workload allows for expressing scheduling constraints that should be used when managing the lifecycle of workloads from the scheduling perspective, including…
+  - **Storage** (`docs/reference/kubernetes-api/storage/_index.md`, 7 pages)
+    - `docs/reference/kubernetes-api/storage/csi-driver-v1.md` — **CSIDriver** — CSIDriver captures information about a Container Storage Interface (CSI) volume driver deployed on the cluster. Kubernetes attach detach controller uses this…
+    - `docs/reference/kubernetes-api/storage/csi-node-v1.md` — **CSINode** — CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the…
+    - `docs/reference/kubernetes-api/storage/csi-storage-capacity-v1.md` — **CSIStorageCapacity** — CSIStorageCapacity stores the result of one CSI GetCapacity call. For a given StorageClass, this describes the available capacity in a particular topology…
+    - `docs/reference/kubernetes-api/storage/storage-class-v1.md` — **StorageClass** — StorageClass describes the parameters for a class of storage for which PersistentVolumes can be dynamically provisioned. StorageClasses are non-namespaced;…
+    - `docs/reference/kubernetes-api/storage/volume-attachment-v1.md` — **VolumeAttachment** — VolumeAttachment captures the intent to attach or detach the specified volume to/from the specified node. VolumeAttachment objects are non-namespaced.
+    - `docs/reference/kubernetes-api/storage/volume-attributes-class-v1.md` — **VolumeAttributesClass** — VolumeAttributesClass represents a specification of mutable volume attributes defined by the CSI driver. The class can be specified during dynamic…
+  - **Storagemigration** (`docs/reference/kubernetes-api/storagemigration/_index.md`, 2 pages)
+    - `docs/reference/kubernetes-api/storagemigration/storage-version-migration-v1.md` — **StorageVersionMigration** — StorageVersionMigration represents a migration of stored data to the latest storage version.
+  - **Definitions** (`docs/reference/kubernetes-api/definitions/_index.md`, 66 pages)
+    - `docs/reference/kubernetes-api/definitions/api-group-v1-meta.md` — **APIGroup** — APIGroup contains the name, the supported versions, and the preferred version of a group.
+    - `docs/reference/kubernetes-api/definitions/api-resource-v1-meta.md` — **APIResource** — APIResource specifies the name of a resource and whether it is namespaced.
+    - `docs/reference/kubernetes-api/definitions/api-versions-v1-meta.md` — **APIVersions** — APIVersions lists the versions that are available, to allow clients to discover the API at /api, which is the root path of the legacy v1 API.
+    - `docs/reference/kubernetes-api/definitions/basic-device-v1beta1-resource.md` — **BasicDevice** — BasicDevice defines one device instance.
+    - `docs/reference/kubernetes-api/definitions/binding-v1.md` — **Binding** — Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+    - `docs/reference/kubernetes-api/definitions/condition-v1-meta.md` — **Condition** — Condition contains details for one aspect of the current state of this API Resource.
+    - `docs/reference/kubernetes-api/definitions/delete-options-v1-meta.md` — **DeleteOptions** — DeleteOptions may be provided when deleting an API object.
+    - `docs/reference/kubernetes-api/definitions/event-source-v1.md` — **EventSource** — EventSource contains information for an event.
+    - `docs/reference/kubernetes-api/definitions/eviction-v1-policy.md` — **Eviction** — Eviction evicts a pod from its node subject to certain policies and safety constraints. This is a subresource of Pod. A request to cause such an eviction is…
+    - `docs/reference/kubernetes-api/definitions/field-selector-attributes-v1-authorization.md` — **FieldSelectorAttributes** — FieldSelectorAttributes indicates a field limited access. Webhook authors are encouraged to * ensure rawSelector and requirements are not both set * consider…
+    - `docs/reference/kubernetes-api/definitions/field-selector-requirement-v1-meta.md` — **FieldSelectorRequirement** — FieldSelectorRequirement is a selector that contains values, a key, and an operator that relates the key and values.
+    - `docs/reference/kubernetes-api/definitions/fields-v1-v1-meta.md` — **FieldsV1** — FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format. Each key is either a &#39;.&#39; representing the field itself, and will…
+    - `docs/reference/kubernetes-api/definitions/group-resource-v1-meta.md` — **GroupResource** — GroupResource specifies a Group and a Resource, but does not force a version. This is useful for identifying concepts during lookup stages without having…
+    - `docs/reference/kubernetes-api/definitions/group-version-for-discovery-v1-meta.md` — **GroupVersionForDiscovery** — GroupVersion contains the &#34;group/version&#34; and &#34;version&#34; string of a version. It is made a struct to keep extensibility.
+    - `docs/reference/kubernetes-api/definitions/label-selector-v1-meta.md` — **LabelSelector** — A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all…
+    - `docs/reference/kubernetes-api/definitions/label-selector-attributes-v1-authorization.md` — **LabelSelectorAttributes** — LabelSelectorAttributes indicates a label limited access. Webhook authors are encouraged to * ensure rawSelector and requirements are not both set * consider…
+    - `docs/reference/kubernetes-api/definitions/label-selector-requirement-v1-meta.md` — **LabelSelectorRequirement** — A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
+    - `docs/reference/kubernetes-api/definitions/list-meta-v1-meta.md` — **ListMeta** — ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of {ObjectMeta,…
+    - `docs/reference/kubernetes-api/definitions/local-object-reference-v1.md` — **LocalObjectReference** — LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
+    - `docs/reference/kubernetes-api/definitions/local-subject-access-review-v1-authorization.md` — **LocalSubjectAccessReview** — LocalSubjectAccessReview checks whether or not a user or group can perform an action in a given namespace. Having a namespace scoped resource makes it much…
+    - `docs/reference/kubernetes-api/definitions/managed-fields-entry-v1-meta.md` — **ManagedFieldsEntry** — ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource that the fieldset applies to.
+    - `docs/reference/kubernetes-api/definitions/match-condition-v1-admissionregistration.md` — **MatchCondition** — MatchCondition represents a condition which must by fulfilled for a request to be sent to a webhook.
+    - `docs/reference/kubernetes-api/definitions/match-resources-v1-admissionregistration.md` — **MatchResources** — MatchResources decides whether to run the admission control policy on an object based on whether it meets the match criteria. The exclude rules take…
+    - `docs/reference/kubernetes-api/definitions/micro-time-v1-meta.md` — **MicroTime** — MicroTime is version of Time with microsecond level precision.
+    - `docs/reference/kubernetes-api/definitions/named-rule-with-operations-v1-admissionregistration.md` — **NamedRuleWithOperations** — NamedRuleWithOperations is a tuple of Operations and Resources with ResourceNames.
+    - `docs/reference/kubernetes-api/definitions/node-selector-v1.md` — **NodeSelector** — A node selector represents the union of the results of one or more label queries over a set of nodes; that is, it represents the OR of the selectors…
+    - `docs/reference/kubernetes-api/definitions/node-selector-term-v1.md` — **NodeSelectorTerm** — A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the…
+    - `docs/reference/kubernetes-api/definitions/non-resource-attributes-v1-authorization.md` — **NonResourceAttributes** — NonResourceAttributes includes the authorization attributes available for non-resource requests to the Authorizer interface
+    - `docs/reference/kubernetes-api/definitions/non-resource-rule-v1-authorization.md` — **NonResourceRule** — NonResourceRule holds information that describes a rule for the non-resource
+    - `docs/reference/kubernetes-api/definitions/object-meta-v1-meta.md` — **ObjectMeta** — ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create.
+    - `docs/reference/kubernetes-api/definitions/object-reference-v1.md` — **ObjectReference** — ObjectReference contains enough information to let you inspect or modify the referred object.
+    - `docs/reference/kubernetes-api/definitions/owner-reference-v1-meta.md` — **OwnerReference** — OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be…
+    - `docs/reference/kubernetes-api/definitions/param-kind-v1-admissionregistration.md` — **ParamKind** — ParamKind is a tuple of Group Kind and Version.
+    - `docs/reference/kubernetes-api/definitions/param-ref-v1-admissionregistration.md` — **ParamRef** — ParamRef describes how to locate the params to be used as input to expressions of rules applied by a policy binding.
+    - `docs/reference/kubernetes-api/definitions/patch-v1-meta.md` — **Patch** — Patch is provided to give a concrete name and type to the Kubernetes PATCH request body.
+    - `docs/reference/kubernetes-api/definitions/policy-rule-v1-rbac.md` — **PolicyRule** — PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies…
+    - `docs/reference/kubernetes-api/definitions/preconditions-v1-meta.md` — **Preconditions** — Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.
+    - `docs/reference/kubernetes-api/definitions/quantity-resource.md` — **Quantity** — Quantity is a fixed-point representation of a number. It provides convenient marshaling/unmarshaling in JSON and YAML, in addition to String() and AsInt64()…
+    - `docs/reference/kubernetes-api/definitions/resource-attributes-v1-authorization.md` — **ResourceAttributes** — ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface
+    - `docs/reference/kubernetes-api/definitions/resource-rule-v1-authorization.md` — **ResourceRule** — ResourceRule is the list of actions the subject is allowed to perform on resources. The list ordering isn&#39;t significant, may contain duplicates, and…
+    - `docs/reference/kubernetes-api/definitions/role-ref-v1-rbac.md` — **RoleRef** — RoleRef contains information that points to the role being used
+    - `docs/reference/kubernetes-api/definitions/rule-with-operations-v1-admissionregistration.md` — **RuleWithOperations** — RuleWithOperations is a tuple of Operations and Resources. It is recommended to make sure that all the tuple expansions are valid.
+    - `docs/reference/kubernetes-api/definitions/scale-v1-autoscaling.md` — **Scale** — Scale represents a scaling request for a resource.
+    - `docs/reference/kubernetes-api/definitions/self-subject-access-review-v1-authorization.md` — **SelfSubjectAccessReview** — SelfSubjectAccessReview checks whether or the current user can perform an action. Not filling in a spec.namespace means &#34;in all namespaces&#34;. Self is a…
+    - `docs/reference/kubernetes-api/definitions/self-subject-review-v1-authentication.md` — **SelfSubjectReview** — SelfSubjectReview contains the user information that the kube-apiserver has about the user making this request. When using impersonation, users will receive…
+    - `docs/reference/kubernetes-api/definitions/self-subject-rules-review-v1-authorization.md` — **SelfSubjectRulesReview** — SelfSubjectRulesReview enumerates the set of actions the current user can perform within a namespace. The returned list of actions may be incomplete depending…
+    - `docs/reference/kubernetes-api/definitions/server-address-by-client-cidr-v1-meta.md` — **ServerAddressByClientCIDR** — ServerAddressByClientCIDR helps the client to determine the server address that they should use, depending on the clientCIDR that they match.
+    - `docs/reference/kubernetes-api/definitions/service-reference-v1-admissionregistration.md` — **ServiceReference** — ServiceReference holds a reference to Service.legacy.k8s.io
+    - `docs/reference/kubernetes-api/definitions/shard-info-v1-meta.md` — **ShardInfo** — ShardInfo describes the shard selector that was applied to produce a list response. Its presence on a list response indicates the list is a filtered subset.
+    - `docs/reference/kubernetes-api/definitions/status-v1-meta.md` — **Status** — Status is a return value for calls that don&#39;t return other objects.
+    - `docs/reference/kubernetes-api/definitions/status-cause-v1-meta.md` — **StatusCause** — StatusCause provides more information about an api.Status failure, including cases when multiple errors are encountered.
+    - `docs/reference/kubernetes-api/definitions/status-details-v1-meta.md` — **StatusDetails** — StatusDetails is a set of additional properties that MAY be set by the server to provide additional information about a response. The Reason field of a Status…
+    - `docs/reference/kubernetes-api/definitions/subject-v1-rbac.md` — **Subject** — Subject contains a reference to the object or user identities a role binding applies to. This can either hold a direct API object reference, or a value for…
+    - `docs/reference/kubernetes-api/definitions/subject-access-review-v1-authorization.md` — **SubjectAccessReview** — SubjectAccessReview checks whether or not a user or group can perform an action.
+    - `docs/reference/kubernetes-api/definitions/subject-rules-review-status-v1-authorization.md` — **SubjectRulesReviewStatus** — SubjectRulesReviewStatus contains the result of a rules check. This check can be incomplete depending on the set of authorizers the server is configured with…
+    - `docs/reference/kubernetes-api/definitions/time-v1-meta.md` — **Time** — Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON. Wrappers are provided for many of the factory methods that the time…
+    - `docs/reference/kubernetes-api/definitions/token-review-v1-authentication.md` — **TokenReview** — TokenReview attempts to authenticate a token to a known user. Note: TokenReview requests may be cached by the webhook token authenticator plugin in the…
+    - `docs/reference/kubernetes-api/definitions/toleration-v1.md` — **Toleration** — The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect&gt; using the matching operator &lt;operator&gt;.
+    - `docs/reference/kubernetes-api/definitions/typed-local-object-reference-v1.md` — **TypedLocalObjectReference** — TypedLocalObjectReference contains enough information to let you locate the typed referenced object inside the same namespace.
+    - `docs/reference/kubernetes-api/definitions/typed-local-object-reference-v1beta1-scheduling.md` — **TypedLocalObjectReference** — TypedLocalObjectReference allows to reference typed object inside the same namespace.
+    - `docs/reference/kubernetes-api/definitions/user-info-v1-authentication.md` — **UserInfo** — UserInfo holds the information about the user needed to implement the user.Info interface.
+    - `docs/reference/kubernetes-api/definitions/variable-v1-admissionregistration.md` — **Variable** — Variable is the definition of a variable that is used for composition. A variable is defined as a named expression.
+    - `docs/reference/kubernetes-api/definitions/volume-health-condition-v1.md` — **VolumeHealthCondition** — VolumeHealthCondition represents an adverse health condition reported for a volume.
+    - `docs/reference/kubernetes-api/definitions/watch-event-v1-meta.md` — **WatchEvent** — Event represents a single event to a watched resource.
+    - `docs/reference/kubernetes-api/definitions/webhook-client-config-v1-admissionregistration.md` — **WebhookClientConfig** — WebhookClientConfig contains the information to make a TLS connection with the webhook
+- **Instrumentation** (`docs/reference/instrumentation/_index.md`, 8 pages)
+  - `docs/reference/instrumentation/slis.md` — **Kubernetes Component SLI Metrics** — High-level indicators for measuring the reliability and performance of Kubernetes components.
+  - `docs/reference/instrumentation/cri-pod-container-metrics.md` — **CRI Pod & Container Metrics** — Collection of Pod & Container metrics via the CRI.
+  - `docs/reference/instrumentation/native-histograms.md` — **Native Histogram Support for Kubernetes Metrics**
+  - `docs/reference/instrumentation/node-metrics.md` — **Node metrics data** — Mechanisms for accessing metrics at node, volume, pod and container level, as seen by the kubelet.
+  - `docs/reference/instrumentation/understand-psi-metrics.md` — **Understand Pressure Stall Information (PSI) Metrics** — Detailed explanation of Pressure Stall Information (PSI) metrics and how to use them to identify resource pressure in Kubernetes.
+  - `docs/reference/instrumentation/zpages.md` — **Kubernetes z-pages** — Provides runtime diagnostics for Kubernetes components, offering insights into component runtime status and configuration flags.
+  - `docs/reference/instrumentation/metrics.md` — **Kubernetes Metrics Reference** — Details of the metric data that Kubernetes components export.
+- **Kubernetes Issues and Security** (`docs/reference/issues-security/_index.md`, 4 pages)
+  - `docs/reference/issues-security/issues.md` — **Kubernetes Issue Tracker**
+  - `docs/reference/issues-security/security.md` — **Kubernetes Security and Disclosure Information**
+  - `docs/reference/issues-security/official-cve-feed.md` — **Official CVE Feed**
+- **Node Reference Information** (`docs/reference/node/_index.md`, 18 pages)
+  - `docs/reference/node/kubelet-checkpoint-api.md` — **Kubelet Checkpoint API**
+  - `docs/reference/node/kernel-version-requirements.md` — **Linux Kernel Version Requirements**
+  - `docs/reference/node/dra-standard-device-attributes.md` — **Standard Device Attributes for Dynamic Resource Allocation**
+  - `docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md` — **Articles on dockershim Removal and on Using CRI-compatible Runtimes**
+  - `docs/reference/node/kubelet-pods-api.md` — **Kubelet Pods API**
+  - `docs/reference/node/pod-level-resource-managers.md` — **Pod-level resource managers reference**
+  - `docs/reference/node/node-labels.md` — **Node Labels Populated By The Kubelet**
+  - `docs/reference/node/kubelet-sync-loop.md` — **Kubelet Sync Loop**
+  - `docs/reference/node/kubelet-files.md` — **Local Files And Paths Used By The Kubelet**
+  - `docs/reference/node/kubelet-config-directory-merging.md` — **Kubelet Configuration Directory Merging**
+  - `docs/reference/node/device-plugin-api-versions.md` — **Kubelet Device Manager API Versions**
+  - `docs/reference/node/systemd-watchdog.md` — **Kubelet Systemd Watchdog**
+  - `docs/reference/node/node-status.md` — **Node Status**
+  - `docs/reference/node/seccomp.md` — **Seccomp and Kubernetes**
+  - `docs/reference/node/what-happens-on-restart.md` — **What Happens After A Node Restart**
+  - `docs/reference/node/swap-behavior.md` — **Linux Node Swap Behaviors**
+  - `docs/reference/node/node-lifecycle-conditions.md` — **node-lifecycle-conditions**
+- **Networking Reference** (`docs/reference/networking/_index.md`, 4 pages)
+  - `docs/reference/networking/service-protocols.md` — **Protocols for Services**
+  - `docs/reference/networking/ports-and-protocols.md` — **Ports and Protocols**
+  - `docs/reference/networking/virtual-ips.md` — **Virtual IPs and Service Proxies**
+- **Storage Reference** (`docs/reference/storage/_index.md`, 2 pages)
+  - `docs/reference/storage/volume-types.md` — **Volume Types**
+- **Setup tools** (`docs/reference/setup-tools/_index.md`, 153 pages)
+  - **Kubeadm** (`docs/reference/setup-tools/kubeadm/_index.md`, 152 pages)
+    - **Kubeadm Generated** (`docs/reference/setup-tools/kubeadm/generated/_index.md`, 136 pages)
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_kubeconfig/_index.md`, 2 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_kubeconfig/kubeadm_kubeconfig_user.md` — **kubeadm_kubeconfig_user**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/_index.md`, 17 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_certificate-key.md` — **kubeadm_certs_certificate-key**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_check-expiration.md` — **kubeadm_certs_check-expiration**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_generate-csr.md` — **kubeadm_certs_generate-csr**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew.md` — **kubeadm_certs_renew**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_admin.conf.md` — **kubeadm_certs_renew_admin.conf**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_all.md` — **kubeadm_certs_renew_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_apiserver.md` — **kubeadm_certs_renew_apiserver**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_apiserver-etcd-client.md` — **kubeadm_certs_renew_apiserver-etcd-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_apiserver-kubelet-client.md` — **kubeadm_certs_renew_apiserver-kubelet-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_controller-manager.conf.md` — **kubeadm_certs_renew_controller-manager.conf**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_etcd-healthcheck-client.md` — **kubeadm_certs_renew_etcd-healthcheck-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_etcd-peer.md` — **kubeadm_certs_renew_etcd-peer**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_etcd-server.md` — **kubeadm_certs_renew_etcd-server**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_front-proxy-client.md` — **kubeadm_certs_renew_front-proxy-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_scheduler.conf.md` — **kubeadm_certs_renew_scheduler.conf**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_super-admin.conf.md` — **kubeadm_certs_renew_super-admin.conf**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_config/_index.md`, 11 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_images.md` — **kubeadm_config_images**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_images_list.md` — **kubeadm_config_images_list**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_images_pull.md` — **kubeadm_config_images_pull**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_migrate.md` — **kubeadm_config_migrate**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_print.md` — **kubeadm_config_print**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_print_init-defaults.md` — **kubeadm_config_print_init-defaults**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_print_join-defaults.md` — **kubeadm_config_print_join-defaults**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_print_reset-defaults.md` — **kubeadm_config_print_reset-defaults**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_print_upgrade-defaults.md` — **kubeadm_config_print_upgrade-defaults**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_config/kubeadm_config_validate.md` — **kubeadm_config_validate**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_completion/_index.md`, 1 pages)
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_token/_index.md`, 5 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_token/kubeadm_token_create.md` — **kubeadm_token_create**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_token/kubeadm_token_delete.md` — **kubeadm_token_delete**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_token/kubeadm_token_generate.md` — **kubeadm_token_generate**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_token/kubeadm_token_list.md` — **kubeadm_token_list**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_version/_index.md`, 1 pages)
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_reset/_index.md`, 5 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_reset/kubeadm_reset_phase.md` — **kubeadm_reset_phase**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_reset/kubeadm_reset_phase_cleanup-node.md` — **kubeadm_reset_phase_cleanup-node**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_reset/kubeadm_reset_phase_preflight.md` — **kubeadm_reset_phase_preflight**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_reset/kubeadm_reset_phase_remove-etcd-member.md` — **kubeadm_reset_phase_remove-etcd-member**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/_index.md`, 28 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply.md` — **kubeadm_upgrade_apply**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase.md` — **kubeadm_upgrade_apply_phase**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_addon.md` — **kubeadm_upgrade_apply_phase_addon**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_addon_all.md` — **kubeadm_upgrade_apply_phase_addon_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_addon_coredns.md` — **kubeadm_upgrade_apply_phase_addon_coredns**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_addon_kube-proxy.md` — **kubeadm_upgrade_apply_phase_addon_kube-proxy**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_bootstrap-token.md` — **kubeadm_upgrade_apply_phase_bootstrap-token**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_control-plane.md` — **kubeadm_upgrade_apply_phase_control-plane**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_kubelet-config.md` — **kubeadm_upgrade_apply_phase_kubelet-config**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_post-upgrade.md` — **kubeadm_upgrade_apply_phase_post-upgrade**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_preflight.md` — **kubeadm_upgrade_apply_phase_preflight**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_upload-config.md` — **kubeadm_upgrade_apply_phase_upload-config**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_upload-config_all.md` — **kubeadm_upgrade_apply_phase_upload-config_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_upload-config_kubeadm.md` — **kubeadm_upgrade_apply_phase_upload-config_kubeadm**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_upload-config_kubelet.md` — **kubeadm_upgrade_apply_phase_upload-config_kubelet**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_diff.md` — **kubeadm_upgrade_diff**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node.md` — **kubeadm_upgrade_node**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase.md` — **kubeadm_upgrade_node_phase**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_addon.md` — **kubeadm_upgrade_node_phase_addon**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_addon_all.md` — **kubeadm_upgrade_node_phase_addon_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_addon_coredns.md` — **kubeadm_upgrade_node_phase_addon_coredns**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_addon_kube-proxy.md` — **kubeadm_upgrade_node_phase_addon_kube-proxy**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_control-plane.md` — **kubeadm_upgrade_node_phase_control-plane**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_kubelet-config.md` — **kubeadm_upgrade_node_phase_kubelet-config**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_post-upgrade.md` — **kubeadm_upgrade_node_phase_post-upgrade**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_node_phase_preflight.md` — **kubeadm_upgrade_node_phase_preflight**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_plan.md` — **kubeadm_upgrade_plan**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_join/_index.md`, 16 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase.md` — **kubeadm_join_phase**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-join.md` — **kubeadm_join_phase_control-plane-join**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-join_all.md` — **kubeadm_join_phase_control-plane-join_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-join_mark-control-plane.md` — **kubeadm_join_phase_control-plane-join_mark-control-plane**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare.md` — **kubeadm_join_phase_control-plane-prepare**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_all.md` — **kubeadm_join_phase_control-plane-prepare_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_certs.md` — **kubeadm_join_phase_control-plane-prepare_certs**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_control-plane.md` — **kubeadm_join_phase_control-plane-prepare_control-plane**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_download-certs.md` — **kubeadm_join_phase_control-plane-prepare_download-certs**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_kubeconfig.md` — **kubeadm_join_phase_control-plane-prepare_kubeconfig**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_etcd-join.md` — **kubeadm_join_phase_etcd-join**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_kubelet-start.md` — **kubeadm_join_phase_kubelet-start**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_kubelet-wait-bootstrap.md` — **kubeadm_join_phase_kubelet-wait-bootstrap**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_preflight.md` — **kubeadm_join_phase_preflight**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_wait-control-plane.md` — **kubeadm_join_phase_wait-control-plane**
+      - **_index** (`docs/reference/setup-tools/kubeadm/generated/kubeadm_init/_index.md`, 47 pages)
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase.md` — **kubeadm_init_phase**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon.md` — **kubeadm_init_phase_addon**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_all.md` — **kubeadm_init_phase_addon_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_coredns.md` — **kubeadm_init_phase_addon_coredns**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_kube-proxy.md` — **kubeadm_init_phase_addon_kube-proxy**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_bootstrap-token.md` — **kubeadm_init_phase_bootstrap-token**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs.md` — **kubeadm_init_phase_certs**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_all.md` — **kubeadm_init_phase_certs_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_apiserver.md` — **kubeadm_init_phase_certs_apiserver**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_apiserver-etcd-client.md` — **kubeadm_init_phase_certs_apiserver-etcd-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_apiserver-kubelet-client.md` — **kubeadm_init_phase_certs_apiserver-kubelet-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_ca.md` — **kubeadm_init_phase_certs_ca**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_etcd-ca.md` — **kubeadm_init_phase_certs_etcd-ca**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_etcd-healthcheck-client.md` — **kubeadm_init_phase_certs_etcd-healthcheck-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_etcd-peer.md` — **kubeadm_init_phase_certs_etcd-peer**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_etcd-server.md` — **kubeadm_init_phase_certs_etcd-server**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_front-proxy-ca.md` — **kubeadm_init_phase_certs_front-proxy-ca**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_front-proxy-client.md` — **kubeadm_init_phase_certs_front-proxy-client**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_certs_sa.md` — **kubeadm_init_phase_certs_sa**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_control-plane.md` — **kubeadm_init_phase_control-plane**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_control-plane_all.md` — **kubeadm_init_phase_control-plane_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_control-plane_apiserver.md` — **kubeadm_init_phase_control-plane_apiserver**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_control-plane_controller-manager.md` — **kubeadm_init_phase_control-plane_controller-manager**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_control-plane_scheduler.md` — **kubeadm_init_phase_control-plane_scheduler**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_etcd.md` — **kubeadm_init_phase_etcd**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_etcd_local.md` — **kubeadm_init_phase_etcd_local**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig.md` — **kubeadm_init_phase_kubeconfig**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig_admin.md` — **kubeadm_init_phase_kubeconfig_admin**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig_all.md` — **kubeadm_init_phase_kubeconfig_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig_controller-manager.md` — **kubeadm_init_phase_kubeconfig_controller-manager**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig_kubelet.md` — **kubeadm_init_phase_kubeconfig_kubelet**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig_scheduler.md` — **kubeadm_init_phase_kubeconfig_scheduler**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubeconfig_super-admin.md` — **kubeadm_init_phase_kubeconfig_super-admin**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubelet-finalize.md` — **kubeadm_init_phase_kubelet-finalize**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubelet-finalize_all.md` — **kubeadm_init_phase_kubelet-finalize_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubelet-finalize_enable-client-cert-rotation.md` — **kubeadm_init_phase_kubelet-finalize_enable-client-cert-rotation**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_kubelet-start.md` — **kubeadm_init_phase_kubelet-start**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_mark-control-plane.md` — **kubeadm_init_phase_mark-control-plane**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_preflight.md` — **kubeadm_init_phase_preflight**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_show-join-command.md` — **kubeadm_init_phase_show-join-command**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_upload-certs.md` — **kubeadm_init_phase_upload-certs**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_upload-config.md` — **kubeadm_init_phase_upload-config**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_upload-config_all.md` — **kubeadm_init_phase_upload-config_all**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_upload-config_kubeadm.md` — **kubeadm_init_phase_upload-config_kubeadm**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_upload-config_kubelet.md` — **kubeadm_init_phase_upload-config_kubelet**
+        - `docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_wait-control-plane.md` — **kubeadm_init_phase_wait-control-plane**
+      - `docs/reference/setup-tools/kubeadm/generated/kubeadm.md` — **kubeadm**
+      - `docs/reference/setup-tools/kubeadm/generated/README.md` — **README**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-init.md` — **kubeadm init**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-join.md` — **kubeadm join**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md` — **kubeadm upgrade**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-upgrade-phase.md` — **kubeadm upgrade phases**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-config.md` — **kubeadm config**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-reset.md` — **kubeadm reset**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-token.md` — **kubeadm token**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-version.md` — **kubeadm version**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-alpha.md` — **kubeadm alpha**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-certs.md` — **kubeadm certs**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-init-phase.md` — **kubeadm init phase**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md` — **kubeadm join phase**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-kubeconfig.md` — **kubeadm kubeconfig**
+    - `docs/reference/setup-tools/kubeadm/kubeadm-reset-phase.md` — **kubeadm reset phase**
+    - `docs/reference/setup-tools/kubeadm/implementation-details.md` — **Implementation details**
+- **Command line tool (kubectl)** (`docs/reference/kubectl/_index.md`, 120 pages)
+  - `docs/reference/kubectl/introduction.md` — **Introduction to kubectl**
+  - `docs/reference/kubectl/quick-reference.md` — **kubectl Quick Reference**
+  - **kubectl reference** (`docs/reference/kubectl/generated/_index.md`, 111 pages)
+    - `docs/reference/kubectl/generated/kubectl.md` — **kubectl** — kubectl controls the Kubernetes cluster manager
+    - **kubectl annotate** (`docs/reference/kubectl/generated/kubectl_annotate/_index.md`, 1 pages) — Update the annotations on a resource
+    - **kubectl api-resources** (`docs/reference/kubectl/generated/kubectl_api-resources/_index.md`, 1 pages) — Print the supported API resources on the server
+    - **kubectl api-versions** (`docs/reference/kubectl/generated/kubectl_api-versions/_index.md`, 1 pages) — Print the supported API versions on the server, in the form of "group/version"
+    - **kubectl apply** (`docs/reference/kubectl/generated/kubectl_apply/_index.md`, 4 pages) — Apply a configuration to a resource by file name or stdin
+      - `docs/reference/kubectl/generated/kubectl_apply/kubectl_apply_edit-last-applied.md` — **kubectl apply edit-last-applied** — Edit latest last-applied-configuration annotations of a resource/object
+      - `docs/reference/kubectl/generated/kubectl_apply/kubectl_apply_set-last-applied.md` — **kubectl apply set-last-applied** — Set the last-applied-configuration annotation on a live object to match the contents of a file
+      - `docs/reference/kubectl/generated/kubectl_apply/kubectl_apply_view-last-applied.md` — **kubectl apply view-last-applied** — View the latest last-applied-configuration annotations of a resource/object
+    - **kubectl attach** (`docs/reference/kubectl/generated/kubectl_attach/_index.md`, 1 pages) — Attach to a running container
+    - **kubectl auth** (`docs/reference/kubectl/generated/kubectl_auth/_index.md`, 4 pages) — Inspect authorization
+      - `docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i.md` — **kubectl auth can-i** — Check whether an action is allowed
+      - `docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_reconcile.md` — **kubectl auth reconcile** — Reconciles rules for RBAC role, role binding, cluster role, and cluster role binding objects
+      - `docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_whoami.md` — **kubectl auth whoami** — Experimental: Check self subject attributes
+    - **kubectl autoscale** (`docs/reference/kubectl/generated/kubectl_autoscale/_index.md`, 1 pages) — Auto-scale a deployment, replica set, stateful set, or replication controller
+    - **kubectl certificate** (`docs/reference/kubectl/generated/kubectl_certificate/_index.md`, 3 pages) — Modify certificate resources
+      - `docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_approve.md` — **kubectl certificate approve** — Approve a certificate signing request
+      - `docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_deny.md` — **kubectl certificate deny** — Deny a certificate signing request
+    - **kubectl cluster-info** (`docs/reference/kubectl/generated/kubectl_cluster-info/_index.md`, 2 pages) — Display cluster information
+      - `docs/reference/kubectl/generated/kubectl_cluster-info/kubectl_cluster-info_dump.md` — **kubectl cluster-info dump** — Dump relevant information for debugging and diagnosis
+    - **kubectl completion** (`docs/reference/kubectl/generated/kubectl_completion/_index.md`, 1 pages) — Output shell completion code for the specified shell (bash, zsh, fish, or powershell)
+    - **kubectl config** (`docs/reference/kubectl/generated/kubectl_config/_index.md`, 16 pages) — Modify kubeconfig files
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_current-context.md` — **kubectl config current-context** — Display the current-context
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-cluster.md` — **kubectl config delete-cluster** — Delete the specified cluster from the kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-context.md` — **kubectl config delete-context** — Delete the specified context from the kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-user.md` — **kubectl config delete-user** — Delete the specified user from the kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_get-clusters.md` — **kubectl config get-clusters** — Display clusters defined in the kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_get-contexts.md` — **kubectl config get-contexts** — Describe one or many contexts
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_get-users.md` — **kubectl config get-users** — Display users defined in the kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_rename-context.md` — **kubectl config rename-context** — Rename a context from the kubeconfig file
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_set.md` — **kubectl config set** — Set an individual value in a kubeconfig file
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-cluster.md` — **kubectl config set-cluster** — Set a cluster entry in kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-context.md` — **kubectl config set-context** — Set a context entry in kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-credentials.md` — **kubectl config set-credentials** — Set a user entry in kubeconfig
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_unset.md` — **kubectl config unset** — Unset an individual value in a kubeconfig file
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_use-context.md` — **kubectl config use-context** — Set the current-context in a kubeconfig file
+      - `docs/reference/kubectl/generated/kubectl_config/kubectl_config_view.md` — **kubectl config view** — Display merged kubeconfig settings or a specified kubeconfig file
+    - **kubectl cordon** (`docs/reference/kubectl/generated/kubectl_cordon/_index.md`, 1 pages) — Mark node as unschedulable
+    - **kubectl cp** (`docs/reference/kubectl/generated/kubectl_cp/_index.md`, 1 pages) — Copy files and directories to and from containers
+    - **kubectl create** (`docs/reference/kubectl/generated/kubectl_create/_index.md`, 25 pages) — Create a resource from a file or from stdin
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_clusterrole.md` — **kubectl create clusterrole** — Create a cluster role
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_clusterrolebinding.md` — **kubectl create clusterrolebinding** — Create a cluster role binding for a particular cluster role
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_configmap.md` — **kubectl create configmap** — Create a config map from a local file, directory or literal value
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_cronjob.md` — **kubectl create cronjob** — Create a cron job with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_deployment.md` — **kubectl create deployment** — Create a deployment with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_ingress.md` — **kubectl create ingress** — Create an ingress with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_job.md` — **kubectl create job** — Create a job with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_namespace.md` — **kubectl create namespace** — Create a namespace with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_poddisruptionbudget.md` — **kubectl create poddisruptionbudget** — Create a pod disruption budget with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_priorityclass.md` — **kubectl create priorityclass** — Create a priority class with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_quota.md` — **kubectl create quota** — Create a quota with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_role.md` — **kubectl create role** — Create a role with single rule
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_rolebinding.md` — **kubectl create rolebinding** — Create a role binding for a particular role or cluster role
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret.md` — **kubectl create secret** — Create a secret using a specified subcommand
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_docker-registry.md` — **kubectl create secret docker-registry** — Create a secret for use with a Docker registry
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_generic.md` — **kubectl create secret generic** — Create a secret from a local file, directory, or literal value
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_tls.md` — **kubectl create secret tls** — Create a TLS secret
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_service.md` — **kubectl create service** — Create a service using a specified subcommand
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_clusterip.md` — **kubectl create service clusterip** — Create a ClusterIP service
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_externalname.md` — **kubectl create service externalname** — Create an ExternalName service
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_loadbalancer.md` — **kubectl create service loadbalancer** — Create a LoadBalancer service
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_nodeport.md` — **kubectl create service nodeport** — Create a NodePort service
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_serviceaccount.md` — **kubectl create serviceaccount** — Create a service account with the specified name
+      - `docs/reference/kubectl/generated/kubectl_create/kubectl_create_token.md` — **kubectl create token** — Request a service account token
+    - **kubectl debug** (`docs/reference/kubectl/generated/kubectl_debug/_index.md`, 1 pages) — Create debugging sessions for troubleshooting workloads and nodes
+    - **kubectl delete** (`docs/reference/kubectl/generated/kubectl_delete/_index.md`, 1 pages) — Delete resources by file names, stdin, resources and names, or by resources and label selector
+    - **kubectl describe** (`docs/reference/kubectl/generated/kubectl_describe/_index.md`, 1 pages) — Show details of a specific resource or group of resources
+    - **kubectl diff** (`docs/reference/kubectl/generated/kubectl_diff/_index.md`, 1 pages) — Diff the live version against a would-be applied version
+    - **kubectl drain** (`docs/reference/kubectl/generated/kubectl_drain/_index.md`, 1 pages) — Drain node in preparation for maintenance
+    - **kubectl edit** (`docs/reference/kubectl/generated/kubectl_edit/_index.md`, 1 pages) — Edit a resource on the server
+    - **kubectl events** (`docs/reference/kubectl/generated/kubectl_events/_index.md`, 1 pages) — List events
+    - **kubectl exec** (`docs/reference/kubectl/generated/kubectl_exec/_index.md`, 1 pages) — Execute a command in a container
+    - **kubectl explain** (`docs/reference/kubectl/generated/kubectl_explain/_index.md`, 1 pages) — Get documentation for a resource
+    - **kubectl expose** (`docs/reference/kubectl/generated/kubectl_expose/_index.md`, 1 pages) — Take a replication controller, service, deployment or pod and expose it as a new Kubernetes service
+    - **kubectl get** (`docs/reference/kubectl/generated/kubectl_get/_index.md`, 1 pages) — Display one or many resources
+    - **kubectl kuberc** (`docs/reference/kubectl/generated/kubectl_kuberc/_index.md`, 3 pages) — Manage kuberc configuration files
+      - `docs/reference/kubectl/generated/kubectl_kuberc/kubectl_kuberc_set.md` — **kubectl kuberc set** — Set values in the kuberc configuration
+      - `docs/reference/kubectl/generated/kubectl_kuberc/kubectl_kuberc_view.md` — **kubectl kuberc view** — Display the current kuberc configuration
+    - **kubectl kustomize** (`docs/reference/kubectl/generated/kubectl_kustomize/_index.md`, 1 pages) — Build a kustomization target from a directory or URL
+    - **kubectl label** (`docs/reference/kubectl/generated/kubectl_label/_index.md`, 1 pages) — Update the labels on a resource
+    - **kubectl logs** (`docs/reference/kubectl/generated/kubectl_logs/_index.md`, 1 pages) — Print the logs for a container in a pod
+    - **kubectl options** (`docs/reference/kubectl/generated/kubectl_options/_index.md`, 1 pages) — Print the list of flags inherited by all commands
+    - **kubectl patch** (`docs/reference/kubectl/generated/kubectl_patch/_index.md`, 1 pages) — Update fields of a resource
+    - **kubectl plugin** (`docs/reference/kubectl/generated/kubectl_plugin/_index.md`, 2 pages) — Provides utilities for interacting with plugins
+      - `docs/reference/kubectl/generated/kubectl_plugin/kubectl_plugin_list.md` — **kubectl plugin list** — List all visible plugin executables on a user's PATH
+    - **kubectl port-forward** (`docs/reference/kubectl/generated/kubectl_port-forward/_index.md`, 1 pages) — Forward one or more local ports to a pod
+    - **kubectl proxy** (`docs/reference/kubectl/generated/kubectl_proxy/_index.md`, 1 pages) — Run a proxy to the Kubernetes API server
+    - **kubectl replace** (`docs/reference/kubectl/generated/kubectl_replace/_index.md`, 1 pages) — Replace a resource by file name or stdin
+    - **kubectl rollout** (`docs/reference/kubectl/generated/kubectl_rollout/_index.md`, 7 pages) — Manage the rollout of a resource
+      - `docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history.md` — **kubectl rollout history** — View rollout history
+      - `docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md` — **kubectl rollout pause** — Mark the provided resource as paused
+      - `docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_restart.md` — **kubectl rollout restart** — Restart a resource
+      - `docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_resume.md` — **kubectl rollout resume** — Resume a paused resource
+      - `docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status.md` — **kubectl rollout status** — Show the status of the rollout
+      - `docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo.md` — **kubectl rollout undo** — Undo a previous rollout
+    - **kubectl run** (`docs/reference/kubectl/generated/kubectl_run/_index.md`, 1 pages) — Run a particular image on the cluster
+    - **kubectl scale** (`docs/reference/kubectl/generated/kubectl_scale/_index.md`, 1 pages) — Set a new size for a deployment, replica set, or replication controller
+    - **kubectl set** (`docs/reference/kubectl/generated/kubectl_set/_index.md`, 7 pages) — Set specific features on objects
+      - `docs/reference/kubectl/generated/kubectl_set/kubectl_set_env.md` — **kubectl set env** — Update environment variables on a pod template
+      - `docs/reference/kubectl/generated/kubectl_set/kubectl_set_image.md` — **kubectl set image** — Update the image of a pod template
+      - `docs/reference/kubectl/generated/kubectl_set/kubectl_set_resources.md` — **kubectl set resources** — Update resource requests/limits on objects with pod templates
+      - `docs/reference/kubectl/generated/kubectl_set/kubectl_set_selector.md` — **kubectl set selector** — Set the selector on a resource
+      - `docs/reference/kubectl/generated/kubectl_set/kubectl_set_serviceaccount.md` — **kubectl set serviceaccount** — Update the service account of a resource
+      - `docs/reference/kubectl/generated/kubectl_set/kubectl_set_subject.md` — **kubectl set subject** — Update the user, group, or service account in a role binding or cluster role binding
+    - **kubectl taint** (`docs/reference/kubectl/generated/kubectl_taint/_index.md`, 1 pages) — Update the taints on one or more nodes
+    - **kubectl top** (`docs/reference/kubectl/generated/kubectl_top/_index.md`, 3 pages) — Display resource (CPU/memory) usage
+      - `docs/reference/kubectl/generated/kubectl_top/kubectl_top_node.md` — **kubectl top node** — Display resource (CPU/memory) usage of nodes
+      - `docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod.md` — **kubectl top pod** — Display resource (CPU/memory) usage of pods
+    - **kubectl uncordon** (`docs/reference/kubectl/generated/kubectl_uncordon/_index.md`, 1 pages) — Mark node as schedulable
+    - **kubectl version** (`docs/reference/kubectl/generated/kubectl_version/_index.md`, 1 pages) — Print the client and server version information
+    - **kubectl wait** (`docs/reference/kubectl/generated/kubectl_wait/_index.md`, 1 pages) — Wait for a specific condition on one or many resources
+  - `docs/reference/kubectl/kubectl-cmds.md` — **kubectl Commands**
+  - `docs/reference/kubectl/kubectl.md` — **kubectl**
+  - `docs/reference/kubectl/jsonpath.md` — **JSONPath Support**
+  - `docs/reference/kubectl/docker-cli-to-kubectl.md` — **kubectl for Docker Users**
+  - `docs/reference/kubectl/conventions.md` — **kubectl Usage Conventions**
+  - `docs/reference/kubectl/kuberc.md` — **Kubectl user preferences (kuberc)**
+- **Encodings** (`docs/reference/encodings/_index.md`, 2 pages)
+  - `docs/reference/encodings/kyaml.md` — **KYAML Reference**
+- **Component tools** (`docs/reference/command-line-tools-reference/_index.md`, 498 pages)
+  - **Feature Gates** (`docs/reference/command-line-tools-reference/feature-gates/index.md`, 491 pages)
+    - `docs/reference/command-line-tools-reference/feature-gates/Accelerators.md` — **Accelerators**
+    - `docs/reference/command-line-tools-reference/feature-gates/AdmissionWebhookMatchConditions.md` — **AdmissionWebhookMatchConditions**
+    - `docs/reference/command-line-tools-reference/feature-gates/AdvancedAuditing.md` — **AdvancedAuditing**
+    - `docs/reference/command-line-tools-reference/feature-gates/AffinityInAnnotations.md` — **AffinityInAnnotations**
+    - `docs/reference/command-line-tools-reference/feature-gates/AggregatedDiscoveryEndpoint.md` — **AggregatedDiscoveryEndpoint**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowDNSOnlyNodeCSR.md` — **AllowDNSOnlyNodeCSR**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowExtTrafficLocalEndpoints.md` — **AllowExtTrafficLocalEndpoints**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowInsecureBackendProxy.md` — **AllowInsecureBackendProxy**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowInsecureKubeletCertificateSigningRequests.md` — **AllowInsecureKubeletCertificateSigningRequests**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowParsingUserUIDFromCertAuth.md` — **AllowParsingUserUIDFromCertAuth**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowServiceExternalIPs.md` — **AllowServiceExternalIPs**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowServiceLBStatusOnNonLB.md` — **AllowServiceLBStatusOnNonLB**
+    - `docs/reference/command-line-tools-reference/feature-gates/AllowUnsafeMalformedObjectDeletion.md` — **AllowUnsafeMalformedObjectDeletion**
+    - `docs/reference/command-line-tools-reference/feature-gates/AnonymousAuthConfigurableEndpoints.md` — **AnonymousAuthConfigurableEndpoints**
+    - `docs/reference/command-line-tools-reference/feature-gates/AnyVolumeDataSource.md` — **AnyVolumeDataSource**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIListChunking.md` — **APIListChunking**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIPriorityAndFairness.md` — **APIPriorityAndFairness**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIResponseCompression.md` — **APIResponseCompression**
+    - `docs/reference/command-line-tools-reference/feature-gates/APISelfSubjectReview.md` — **APISelfSubjectReview**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIServerIdentity.md` — **APIServerIdentity**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIServerTracing.md` — **APIServerTracing**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIServerWebhookAuthenticationToken.md` — **APIServerWebhookAuthenticationToken**
+    - `docs/reference/command-line-tools-reference/feature-gates/APIServingWithRoutine.md` — **APIServingWithRoutine**
+    - `docs/reference/command-line-tools-reference/feature-gates/AppArmor.md` — **AppArmor**
+    - `docs/reference/command-line-tools-reference/feature-gates/AppArmorFields.md` — **AppArmorFields**
+    - `docs/reference/command-line-tools-reference/feature-gates/AtomicFIFO.md` — **AtomicFIFO**
+    - `docs/reference/command-line-tools-reference/feature-gates/AtomicWriteVolumeUserFields.md` — **AtomicWriteVolumeUserFields**
+    - `docs/reference/command-line-tools-reference/feature-gates/AttachVolumeLimit.md` — **AttachVolumeLimit**
+    - `docs/reference/command-line-tools-reference/feature-gates/AuthorizeNodeWithSelectors.md` — **AuthorizeNodeWithSelectors**
+    - `docs/reference/command-line-tools-reference/feature-gates/AuthorizePodWebsocketUpgradeCreatePermission.md` — **AuthorizePodWebsocketUpgradeCreatePermission**
+    - `docs/reference/command-line-tools-reference/feature-gates/AuthorizeWithSelectors.md` — **AuthorizeWithSelectors**
+    - `docs/reference/command-line-tools-reference/feature-gates/BalanceAttachedNodeVolumes.md` — **BalanceAttachedNodeVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/BlockVolume.md` — **BlockVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/BoundServiceAccountTokenVolume.md` — **BoundServiceAccountTokenVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/BtreeWatchCache.md` — **BtreeWatchCache**
+    - `docs/reference/command-line-tools-reference/feature-gates/CBORServingAndStorage.md` — **CBORServingAndStorage**
+    - `docs/reference/command-line-tools-reference/feature-gates/ChangeContainerStatusOnKubeletRestart.md` — **ChangeContainerStatusOnKubeletRestart**
+    - `docs/reference/command-line-tools-reference/feature-gates/ClearingNominatedNodeNameAfterBinding.md` — **ClearingNominatedNodeNameAfterBinding**
+    - `docs/reference/command-line-tools-reference/feature-gates/CloudControllerManagerWatchBasedRoutesReconciliation.md` — **CloudControllerManagerWatchBasedRoutesReconciliation**
+    - `docs/reference/command-line-tools-reference/feature-gates/CloudControllerManagerWebhook.md` — **CloudControllerManagerWebhook**
+    - `docs/reference/command-line-tools-reference/feature-gates/CloudDualStackNodeIPs.md` — **CloudDualStackNodeIPs**
+    - `docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundle.md` — **ClusterTrustBundle**
+    - `docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md` — **ClusterTrustBundleProjection**
+    - `docs/reference/command-line-tools-reference/feature-gates/ComponentFlagz.md` — **ComponentFlagz**
+    - `docs/reference/command-line-tools-reference/feature-gates/ComponentSLIs.md` — **ComponentSLIs**
+    - `docs/reference/command-line-tools-reference/feature-gates/ComponentStatusz.md` — **ComponentStatusz**
+    - `docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md` — **CompositePodGroup**
+    - `docs/reference/command-line-tools-reference/feature-gates/ConcurrentWatchObjectDecode.md` — **ConcurrentWatchObjectDecode**
+    - `docs/reference/command-line-tools-reference/feature-gates/ConfigurableFSGroupPolicy.md` — **ConfigurableFSGroupPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/ConsistentHTTPGetHandlers.md` — **ConsistentHTTPGetHandlers**
+    - `docs/reference/command-line-tools-reference/feature-gates/ConsistentListFromCache.md` — **ConsistentListFromCache**
+    - `docs/reference/command-line-tools-reference/feature-gates/ConstrainedImpersonation.md` — **ConstrainedImpersonation**
+    - `docs/reference/command-line-tools-reference/feature-gates/ContainerCheckpoint.md` — **ContainerCheckpoint**
+    - `docs/reference/command-line-tools-reference/feature-gates/ContainerRestartRules.md` — **ContainerRestartRules**
+    - `docs/reference/command-line-tools-reference/feature-gates/ContainerStopSignals.md` — **ContainerStopSignals**
+    - `docs/reference/command-line-tools-reference/feature-gates/ContextualLogging.md` — **ContextualLogging**
+    - `docs/reference/command-line-tools-reference/feature-gates/ControllerManagerLeaderMigration.md` — **ControllerManagerLeaderMigration**
+    - `docs/reference/command-line-tools-reference/feature-gates/ControllerManagerReleaseLeaderElectionLockOnExit.md` — **ControllerManagerReleaseLeaderElectionLockOnExit**
+    - `docs/reference/command-line-tools-reference/feature-gates/CoordinatedLeaderElection.md` — **CoordinatedLeaderElection**
+    - `docs/reference/command-line-tools-reference/feature-gates/CPUManager.md` — **CPUManager**
+    - `docs/reference/command-line-tools-reference/feature-gates/CPUManagerPolicyAlphaOptions.md` — **CPUManagerPolicyAlphaOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/CPUManagerPolicyBetaOptions.md` — **CPUManagerPolicyBetaOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/CPUManagerPolicyOptions.md` — **CPUManagerPolicyOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/CRDObservedGenerationTracking.md` — **CRDObservedGenerationTracking**
+    - `docs/reference/command-line-tools-reference/feature-gates/CRDValidationRatcheting.md` — **CRDValidationRatcheting**
+    - `docs/reference/command-line-tools-reference/feature-gates/CRIContainerLogRotation.md` — **CRIContainerLogRotation**
+    - `docs/reference/command-line-tools-reference/feature-gates/CRIListStreaming.md` — **CRIListStreaming**
+    - `docs/reference/command-line-tools-reference/feature-gates/CronJobControllerV2.md` — **CronJobControllerV2**
+    - `docs/reference/command-line-tools-reference/feature-gates/CronJobsScheduledAnnotation.md` — **CronJobsScheduledAnnotation**
+    - `docs/reference/command-line-tools-reference/feature-gates/CronJobTimeZone.md` — **CronJobTimeZone**
+    - `docs/reference/command-line-tools-reference/feature-gates/CrossNamespaceVolumeDataSource.md` — **CrossNamespaceVolumeDataSource**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIBlockVolume.md` — **CSIBlockVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIDriverRegistry.md` — **CSIDriverRegistry**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIInlineVolume.md` — **CSIInlineVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigration.md` — **CSIMigration**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAWS.md` — **CSIMigrationAWS**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAWSComplete.md` — **CSIMigrationAWSComplete**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAzureDisk.md` — **CSIMigrationAzureDisk**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAzureDiskComplete.md` — **CSIMigrationAzureDiskComplete**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAzureFile.md` — **CSIMigrationAzureFile**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationAzureFileComplete.md` — **CSIMigrationAzureFileComplete**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationGCE.md` — **CSIMigrationGCE**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationGCEComplete.md` — **CSIMigrationGCEComplete**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationOpenStack.md` — **CSIMigrationOpenStack**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationOpenStackComplete.md` — **CSIMigrationOpenStackComplete**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationPortworx.md` — **CSIMigrationPortworx**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationRBD.md` — **CSIMigrationRBD**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationvSphere.md` — **CSIMigrationvSphere**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIMigrationvSphereComplete.md` — **CSIMigrationvSphereComplete**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSINodeExpandSecret.md` — **CSINodeExpandSecret**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSINodeInfo.md` — **CSINodeInfo**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIPersistentVolume.md` — **CSIPersistentVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIServiceAccountToken.md` — **CSIServiceAccountToken**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIServiceAccountTokenSecrets.md` — **CSIServiceAccountTokenSecrets**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIStorageCapacity.md` — **CSIStorageCapacity**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIVolumeFSGroupPolicy.md` — **CSIVolumeFSGroupPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSIVolumeHealth.md` — **CSIVolumeHealth**
+    - `docs/reference/command-line-tools-reference/feature-gates/CSRDuration.md` — **CSRDuration**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomCPUCFSQuotaPeriod.md` — **CustomCPUCFSQuotaPeriod**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomPodDNS.md` — **CustomPodDNS**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourceDefaulting.md` — **CustomResourceDefaulting**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourceFieldSelectors.md` — **CustomResourceFieldSelectors**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourcePublishOpenAPI.md` — **CustomResourcePublishOpenAPI**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourceSubresources.md` — **CustomResourceSubresources**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourceValidation.md` — **CustomResourceValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourceValidationExpressions.md` — **CustomResourceValidationExpressions**
+    - `docs/reference/command-line-tools-reference/feature-gates/CustomResourceWebhookConversion.md` — **CustomResourceWebhookConversion**
+    - `docs/reference/command-line-tools-reference/feature-gates/DaemonSetUpdateSurge.md` — **DaemonSetUpdateSurge**
+    - `docs/reference/command-line-tools-reference/feature-gates/DeclarativeValidation.md` — **DeclarativeValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/DeclarativeValidationBeta.md` — **DeclarativeValidationBeta**
+    - `docs/reference/command-line-tools-reference/feature-gates/DeclarativeValidationTakeover.md` — **DeclarativeValidationTakeover**
+    - `docs/reference/command-line-tools-reference/feature-gates/DefaultHostNetworkHostPortsInPodTemplates.md` — **DefaultHostNetworkHostPortsInPodTemplates**
+    - `docs/reference/command-line-tools-reference/feature-gates/DefaultPodSysctls.md` — **DefaultPodSysctls**
+    - `docs/reference/command-line-tools-reference/feature-gates/DefaultPodTopologySpread.md` — **DefaultPodTopologySpread**
+    - `docs/reference/command-line-tools-reference/feature-gates/DelegateFSGroupToCSIDriver.md` — **DelegateFSGroupToCSIDriver**
+    - `docs/reference/command-line-tools-reference/feature-gates/DeploymentReplicaSetTerminatingReplicas.md` — **DeploymentReplicaSetTerminatingReplicas**
+    - `docs/reference/command-line-tools-reference/feature-gates/DetectCacheInconsistency.md` — **DetectCacheInconsistency**
+    - `docs/reference/command-line-tools-reference/feature-gates/DevicePluginCDIDevices.md` — **DevicePluginCDIDevices**
+    - `docs/reference/command-line-tools-reference/feature-gates/DevicePlugins.md` — **DevicePlugins**
+    - `docs/reference/command-line-tools-reference/feature-gates/DisableAcceleratorUsageMetrics.md` — **DisableAcceleratorUsageMetrics**
+    - `docs/reference/command-line-tools-reference/feature-gates/DisableAllocatorDualWrite.md` — **DisableAllocatorDualWrite**
+    - `docs/reference/command-line-tools-reference/feature-gates/DisableCloudProviders.md` — **DisableCloudProviders**
+    - `docs/reference/command-line-tools-reference/feature-gates/DisableCPUQuotaWithExclusiveCPUs.md` — **DisableCPUQuotaWithExclusiveCPUs**
+    - `docs/reference/command-line-tools-reference/feature-gates/DisableKubeletCloudCredentialProviders.md` — **DisableKubeletCloudCredentialProviders**
+    - `docs/reference/command-line-tools-reference/feature-gates/DisableNodeKubeProxyVersion.md` — **DisableNodeKubeProxyVersion**
+    - `docs/reference/command-line-tools-reference/feature-gates/DownwardAPIHugePages.md` — **DownwardAPIHugePages**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md` — **DRAAdminAccess**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAConsumableCapacity.md` — **DRAConsumableCapacity**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAControlPlaneController.md` — **DRAControlPlaneController**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRADerivedAttributes.md` — **DRADerivedAttributes**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md` — **DRADeviceBindingConditions**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRADeviceCompatibilityGroups.md` — **DRADeviceCompatibilityGroups**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md` — **DRADeviceTaintRules**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md` — **DRADeviceTaints**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAExtendedResource.md` — **DRAExtendedResource**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md` — **DRAListTypeAttributes**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRANodeAllocatableResources.md` — **DRANodeAllocatableResources**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAOptionalNodeOperations.md` — **DRAOptionalNodeOperations**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAPartitionableDevices.md` — **DRAPartitionableDevices**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAPartitionableDevicesType.md` — **DRAPartitionableDevicesType**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAPrioritizedList.md` — **DRAPrioritizedList**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAResourceClaimDeviceStatus.md` — **DRAResourceClaimDeviceStatus**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAResourceClaimGranularStatusAuthorization.md` — **DRAResourceClaimGranularStatusAuthorization**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAResourcePoolStatus.md` — **DRAResourcePoolStatus**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRASchedulerFilterTimeout.md` — **DRASchedulerFilterTimeout**
+    - `docs/reference/command-line-tools-reference/feature-gates/DRAWorkloadResourceClaims.md` — **DRAWorkloadResourceClaims**
+    - `docs/reference/command-line-tools-reference/feature-gates/DryRun.md` — **DryRun**
+    - `docs/reference/command-line-tools-reference/feature-gates/DynamicAuditing.md` — **DynamicAuditing**
+    - `docs/reference/command-line-tools-reference/feature-gates/DynamicKubeletConfig.md` — **DynamicKubeletConfig**
+    - `docs/reference/command-line-tools-reference/feature-gates/DynamicProvisioningScheduling.md` — **DynamicProvisioningScheduling**
+    - `docs/reference/command-line-tools-reference/feature-gates/DynamicResourceAllocation.md` — **DynamicResourceAllocation**
+    - `docs/reference/command-line-tools-reference/feature-gates/DynamicVolumeProvisioning.md` — **DynamicVolumeProvisioning**
+    - `docs/reference/command-line-tools-reference/feature-gates/EfficientWatchResumption.md` — **EfficientWatchResumption**
+    - `docs/reference/command-line-tools-reference/feature-gates/ElasticIndexedJob.md` — **ElasticIndexedJob**
+    - `docs/reference/command-line-tools-reference/feature-gates/EmptyDirVolumeMode.md` — **EmptyDirVolumeMode**
+    - `docs/reference/command-line-tools-reference/feature-gates/EnableAggregatedDiscoveryTimeout.md` — **EnableAggregatedDiscoveryTimeout**
+    - `docs/reference/command-line-tools-reference/feature-gates/EnableEquivalenceClassCache.md` — **EnableEquivalenceClassCache**
+    - `docs/reference/command-line-tools-reference/feature-gates/EndpointSlice.md` — **EndpointSlice**
+    - `docs/reference/command-line-tools-reference/feature-gates/EndpointSliceNodeName.md` — **EndpointSliceNodeName**
+    - `docs/reference/command-line-tools-reference/feature-gates/EndpointSliceProxying.md` — **EndpointSliceProxying**
+    - `docs/reference/command-line-tools-reference/feature-gates/EndpointSliceTerminatingCondition.md` — **EndpointSliceTerminatingCondition**
+    - `docs/reference/command-line-tools-reference/feature-gates/EnvFiles.md` — **EnvFiles**
+    - `docs/reference/command-line-tools-reference/feature-gates/EphemeralContainers.md` — **EphemeralContainers**
+    - `docs/reference/command-line-tools-reference/feature-gates/EtcdRangeStream.md` — **EtcdRangeStream**
+    - `docs/reference/command-line-tools-reference/feature-gates/EvenPodsSpread.md` — **EvenPodsSpread**
+    - `docs/reference/command-line-tools-reference/feature-gates/EventedPLEG.md` — **EventedPLEG**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExcludeAdmissionWebhookVirtualResources.md` — **ExcludeAdmissionWebhookVirtualResources**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExecProbeTimeout.md` — **ExecProbeTimeout**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExpandCSIVolumes.md` — **ExpandCSIVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExpandedDNSConfig.md` — **ExpandedDNSConfig**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExpandInUsePersistentVolumes.md` — **ExpandInUsePersistentVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExpandPersistentVolumes.md` — **ExpandPersistentVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExperimentalCriticalPodAnnotation.md` — **ExperimentalCriticalPodAnnotation**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExperimentalHostUserNamespaceDefaulting.md` — **ExperimentalHostUserNamespaceDefaulting**
+    - `docs/reference/command-line-tools-reference/feature-gates/extend-websockets-to-kubelet.md` — **ExtendWebSocketsToKubelet**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExternalPolicyForExternalIP.md` — **ExternalPolicyForExternalIP**
+    - `docs/reference/command-line-tools-reference/feature-gates/ExternalServiceAccountTokenSigner.md` — **ExternalServiceAccountTokenSigner**
+    - `docs/reference/command-line-tools-reference/feature-gates/GangScheduling.md` — **GangScheduling**
+    - `docs/reference/command-line-tools-reference/feature-gates/GCERegionalPersistentDisk.md` — **GCERegionalPersistentDisk**
+    - `docs/reference/command-line-tools-reference/feature-gates/GenericEphemeralVolume.md` — **GenericEphemeralVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/GenericWorkload.md` — **GenericWorkload**
+    - `docs/reference/command-line-tools-reference/feature-gates/GitRepoVolumeDriver.md` — **GitRepoVolumeDriver**
+    - `docs/reference/command-line-tools-reference/feature-gates/GracefulNodeShutdown.md` — **GracefulNodeShutdown**
+    - `docs/reference/command-line-tools-reference/feature-gates/GracefulNodeShutdownBasedOnPodPriority.md` — **GracefulNodeShutdownBasedOnPodPriority**
+    - `docs/reference/command-line-tools-reference/feature-gates/GRPCContainerProbe.md` — **GRPCContainerProbe**
+    - `docs/reference/command-line-tools-reference/feature-gates/GRPCContainerProbeTLS.md` — **GRPCContainerProbeTLS**
+    - `docs/reference/command-line-tools-reference/feature-gates/H2CContainerProbe.md` — **H2CContainerProbe**
+    - `docs/reference/command-line-tools-reference/feature-gates/HonorPVReclaimPolicy.md` — **HonorPVReclaimPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/HostnameOverride.md` — **HostnameOverride**
+    - `docs/reference/command-line-tools-reference/feature-gates/HPAConfigurableTolerance.md` — **HPAConfigurableTolerance**
+    - `docs/reference/command-line-tools-reference/feature-gates/HPAContainerMetrics.md` — **HPAContainerMetrics**
+    - `docs/reference/command-line-tools-reference/feature-gates/HPAScaleToZero.md` — **HPAScaleToZero**
+    - `docs/reference/command-line-tools-reference/feature-gates/HugepageAwareEviction.md` — **HugepageAwareEviction**
+    - `docs/reference/command-line-tools-reference/feature-gates/HugePages.md` — **HugePages**
+    - `docs/reference/command-line-tools-reference/feature-gates/HugePageStorageMediumSize.md` — **HugePageStorageMediumSize**
+    - `docs/reference/command-line-tools-reference/feature-gates/HyperVContainer.md` — **HyperVContainer**
+    - `docs/reference/command-line-tools-reference/feature-gates/IdentifyPodOS.md` — **IdentifyPodOS**
+    - `docs/reference/command-line-tools-reference/feature-gates/ImageMaximumGCAge.md` — **ImageMaximumGCAge**
+    - `docs/reference/command-line-tools-reference/feature-gates/ImageVolume.md` — **ImageVolume**
+    - `docs/reference/command-line-tools-reference/feature-gates/ImageVolumeWithDigest.md` — **ImageVolumeWithDigest**
+    - `docs/reference/command-line-tools-reference/feature-gates/ImmutableEphemeralVolumes.md` — **ImmutableEphemeralVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/IndexedJob.md` — **IndexedJob**
+    - `docs/reference/command-line-tools-reference/feature-gates/InformerResourceVersion.md` — **InformerResourceVersion**
+    - `docs/reference/command-line-tools-reference/feature-gates/IngressClassNamespacedParams.md` — **IngressClassNamespacedParams**
+    - `docs/reference/command-line-tools-reference/feature-gates/Initializers.md` — **Initializers**
+    - `docs/reference/command-line-tools-reference/feature-gates/InOrderInformers.md` — **InOrderInformers**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodLevelResourcesVerticalScaling.md` — **InPlacePodLevelResourcesVerticalScaling**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScaling.md` — **InPlacePodVerticalScaling**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingAllocatedStatus.md` — **InPlacePodVerticalScalingAllocatedStatus**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingExclusiveCPUs.md` — **InPlacePodVerticalScalingExclusiveCPUs**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingExclusiveMemory.md` — **InPlacePodVerticalScalingExclusiveMemory**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingInitContainers.md` — **InPlacePodVerticalScalingInitContainers**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingMemoryBackedVolumes.md` — **InPlacePodVerticalScalingMemoryBackedVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingSchedulerPreemption.md` — **InPlacePodVerticalScalingSchedulerPreemption**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginAWSUnregister.md` — **InTreePluginAWSUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginAzureDiskUnregister.md` — **InTreePluginAzureDiskUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginAzureFileUnregister.md` — **InTreePluginAzureFileUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginGCEUnregister.md` — **InTreePluginGCEUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginOpenStackUnregister.md` — **InTreePluginOpenStackUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginPortworxUnregister.md` — **InTreePluginPortworxUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginRBDUnregister.md` — **InTreePluginRBDUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/InTreePluginvSphereUnregister.md` — **InTreePluginvSphereUnregister**
+    - `docs/reference/command-line-tools-reference/feature-gates/IPTablesOwnershipCleanup.md` — **IPTablesOwnershipCleanup**
+    - `docs/reference/command-line-tools-reference/feature-gates/IPv6DualStack.md` — **IPv6DualStack**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobBackoffLimitPerIndex.md` — **JobBackoffLimitPerIndex**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobManagedBy.md` — **JobManagedBy**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobMutableNodeSchedulingDirectives.md` — **JobMutableNodeSchedulingDirectives**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobPodFailurePolicy.md` — **JobPodFailurePolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobPodReplacementPolicy.md` — **JobPodReplacementPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobReadyPods.md` — **JobReadyPods**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobSuccessPolicy.md` — **JobSuccessPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/JobTrackingWithFinalizers.md` — **JobTrackingWithFinalizers**
+    - `docs/reference/command-line-tools-reference/feature-gates/KMSv1.md` — **KMSv1**
+    - `docs/reference/command-line-tools-reference/feature-gates/KMSv2.md` — **KMSv2**
+    - `docs/reference/command-line-tools-reference/feature-gates/KMSv2KDF.md` — **KMSv2KDF**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletCgroupDriverFromCRI.md` — **KubeletCgroupDriverFromCRI**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletConfigFile.md` — **KubeletConfigFile**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletCrashLoopBackOffMax.md` — **KubeletCrashLoopBackOffMax**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletCredentialProviders.md` — **KubeletCredentialProviders**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletEnsureSecretPulledImages.md` — **KubeletEnsureSecretPulledImages**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletFineGrainedAuthz.md` — **KubeletFineGrainedAuthz**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletInUserNamespace.md` — **KubeletInUserNamespace**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletPluginsWatcher.md` — **KubeletPluginsWatcher**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletPodResources.md` — **KubeletPodResources**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletPodResourcesDynamicResources.md` — **KubeletPodResourcesDynamicResources**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletPodResourcesGet.md` — **KubeletPodResourcesGet**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletPodResourcesGetAllocatable.md` — **KubeletPodResourcesGetAllocatable**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletPSI.md` — **KubeletPSI**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletSeparateDiskGC.md` — **KubeletSeparateDiskGC**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletServiceAccountTokenForCredentialProviders.md` — **KubeletServiceAccountTokenForCredentialProviders**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeletTracing.md` — **KubeletTracing**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeProxyDrainingTerminatingNodes.md` — **KubeProxyDrainingTerminatingNodes**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeProxyIPVS.md` — **KubeProxyIPVS**
+    - `docs/reference/command-line-tools-reference/feature-gates/KubeProxyNFTablesLocalhostNodePorts.md` — **KubeProxyNFTablesLocalhostNodePorts**
+    - `docs/reference/command-line-tools-reference/feature-gates/LegacyNodeRoleBehavior.md` — **LegacyNodeRoleBehavior**
+    - `docs/reference/command-line-tools-reference/feature-gates/LegacyServiceAccountTokenCleanUp.md` — **LegacyServiceAccountTokenCleanUp**
+    - `docs/reference/command-line-tools-reference/feature-gates/LegacyServiceAccountTokenNoAutoGeneration.md` — **LegacyServiceAccountTokenNoAutoGeneration**
+    - `docs/reference/command-line-tools-reference/feature-gates/LegacyServiceAccountTokenTracking.md` — **LegacyServiceAccountTokenTracking**
+    - `docs/reference/command-line-tools-reference/feature-gates/ListFromCacheSnapshot.md` — **ListFromCacheSnapshot**
+    - `docs/reference/command-line-tools-reference/feature-gates/LoadBalancerIPMode.md` — **LoadBalancerIPMode**
+    - `docs/reference/command-line-tools-reference/feature-gates/LocalStorageCapacityIsolation.md` — **LocalStorageCapacityIsolation**
+    - `docs/reference/command-line-tools-reference/feature-gates/LocalStorageCapacityIsolationFSQuotaMonitoring.md` — **LocalStorageCapacityIsolationFSQuotaMonitoring**
+    - `docs/reference/command-line-tools-reference/feature-gates/LogarithmicScaleDown.md` — **LogarithmicScaleDown**
+    - `docs/reference/command-line-tools-reference/feature-gates/LoggingAlphaOptions.md` — **LoggingAlphaOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/LoggingBetaOptions.md` — **LoggingBetaOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/ManifestBasedAdmissionControlConfig.md` — **ManifestBasedAdmissionControlConfig**
+    - `docs/reference/command-line-tools-reference/feature-gates/MatchLabelKeysInPodAffinity.md` — **MatchLabelKeysInPodAffinity**
+    - `docs/reference/command-line-tools-reference/feature-gates/MatchLabelKeysInPodTopologySpread.md` — **MatchLabelKeysInPodTopologySpread**
+    - `docs/reference/command-line-tools-reference/feature-gates/MatchLabelKeysInPodTopologySpreadSelectorMerge.md` — **MatchLabelKeysInPodTopologySpreadSelectorMerge**
+    - `docs/reference/command-line-tools-reference/feature-gates/MaxUnavailableStatefulSet.md` — **MaxUnavailableStatefulSet**
+    - `docs/reference/command-line-tools-reference/feature-gates/MemoryManager.md` — **MemoryManager**
+    - `docs/reference/command-line-tools-reference/feature-gates/MemoryQoS.md` — **MemoryQoS**
+    - `docs/reference/command-line-tools-reference/feature-gates/MinDomainsInPodTopologySpread.md` — **MinDomainsInPodTopologySpread**
+    - `docs/reference/command-line-tools-reference/feature-gates/MinimizeIPTablesRestore.md` — **MinimizeIPTablesRestore**
+    - `docs/reference/command-line-tools-reference/feature-gates/MixedProtocolLBService.md` — **MixedProtocolLBService**
+    - `docs/reference/command-line-tools-reference/feature-gates/MountContainers.md` — **MountContainers**
+    - `docs/reference/command-line-tools-reference/feature-gates/MountPropagation.md` — **MountPropagation**
+    - `docs/reference/command-line-tools-reference/feature-gates/MultiCIDRRangeAllocator.md` — **MultiCIDRRangeAllocator**
+    - `docs/reference/command-line-tools-reference/feature-gates/MultiCIDRServiceAllocator.md` — **MultiCIDRServiceAllocator**
+    - `docs/reference/command-line-tools-reference/feature-gates/MutableCSINodeAllocatableCount.md` — **MutableCSINodeAllocatableCount**
+    - `docs/reference/command-line-tools-reference/feature-gates/MutablePodResourcesForSuspendedJobs.md` — **MutablePodResourcesForSuspendedJobs**
+    - `docs/reference/command-line-tools-reference/feature-gates/MutablePVNodeAffinity.md` — **MutablePVNodeAffinity**
+    - `docs/reference/command-line-tools-reference/feature-gates/MutableSchedulingDirectivesForSuspendedJobs.md` — **MutableSchedulingDirectivesForSuspendedJobs**
+    - `docs/reference/command-line-tools-reference/feature-gates/MutatingAdmissionPolicy.md` — **MutatingAdmissionPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/NamespaceDefaultLabelName.md` — **NamespaceDefaultLabelName**
+    - `docs/reference/command-line-tools-reference/feature-gates/NativeHistograms.md` — **NativeHistograms**
+    - `docs/reference/command-line-tools-reference/feature-gates/NetworkPolicyEndPort.md` — **NetworkPolicyEndPort**
+    - `docs/reference/command-line-tools-reference/feature-gates/NetworkPolicyStatus.md` — **NetworkPolicyStatus**
+    - `docs/reference/command-line-tools-reference/feature-gates/NewVolumeManagerReconstruction.md` — **NewVolumeManagerReconstruction**
+    - `docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md` — **NFTablesProxyMode**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeDeclaredFeatures.md` — **NodeDeclaredFeatures**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeDisruptionExclusion.md` — **NodeDisruptionExclusion**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeInclusionPolicyInPodTopologySpread.md` — **NodeInclusionPolicyInPodTopologySpread**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeLease.md` — **NodeLease**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeLifecycleConditions.md` — **NodeLifecycleConditions**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeLogQuery.md` — **NodeLogQuery**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeOutOfServiceVolumeDetach.md` — **NodeOutOfServiceVolumeDetach**
+    - `docs/reference/command-line-tools-reference/feature-gates/NodeSwap.md` — **NodeSwap**
+    - `docs/reference/command-line-tools-reference/feature-gates/NominatedNodeNameForExpectation.md` — **NominatedNodeNameForExpectation**
+    - `docs/reference/command-line-tools-reference/feature-gates/NonPreemptingPriority.md` — **NonPreemptingPriority**
+    - `docs/reference/command-line-tools-reference/feature-gates/OpenAPIEnums.md` — **OpenAPIEnums**
+    - `docs/reference/command-line-tools-reference/feature-gates/OpenAPIV3.md` — **OpenAPIV3**
+    - `docs/reference/command-line-tools-reference/feature-gates/OpportunisticBatching.md` — **OpportunisticBatching**
+    - `docs/reference/command-line-tools-reference/feature-gates/OrderedNamespaceDeletion.md` — **OrderedNamespaceDeletion**
+    - `docs/reference/command-line-tools-reference/feature-gates/PDBUnhealthyPodEvictionPolicy.md` — **PDBUnhealthyPodEvictionPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/PersistentLocalVolumes.md` — **PersistentLocalVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/PersistentVolumeClaimUnusedSinceTime.md` — **PersistentVolumeClaimUnusedSinceTime**
+    - `docs/reference/command-line-tools-reference/feature-gates/PersistentVolumeLastPhaseTransitionTime.md` — **PersistentVolumeLastPhaseTransitionTime**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodAffinityNamespaceSelector.md` — **PodAffinityNamespaceSelector**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodAndContainerStatsFromCRI.md` — **PodAndContainerStatsFromCRI**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodCertificateRequest.md` — **PodCertificateRequest**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodDeletionCost.md` — **PodDeletionCost**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodDisruptionBudget.md` — **PodDisruptionBudget**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodDisruptionConditions.md` — **PodDisruptionConditions**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodGroupPreemptionPolicy.md` — **PodGroupPreemptionPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodHasNetworkCondition.md` — **PodHasNetworkCondition**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodHostIPs.md` — **PodHostIPs**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodIndexLabel.md` — **PodIndexLabel**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodLevelResourceManagers.md` — **PodLevelResourceManagers**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodLevelResources.md` — **PodLevelResources**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodLifecycleSleepAction.md` — **PodLifecycleSleepAction**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodLifecycleSleepActionAllowZero.md` — **PodLifecycleSleepActionAllowZero**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodLogsQuerySplitStreams.md` — **PodLogsQuerySplitStreams**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodObservedGenerationTracking.md` — **PodObservedGenerationTracking**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodOverhead.md` — **PodOverhead**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodPriority.md` — **PodPriority**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodReadinessGates.md` — **PodReadinessGates**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md` — **PodReadyToStartContainersCondition**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodsAPI.md` — **PodsAPI**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodSchedulingReadiness.md` — **PodSchedulingReadiness**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodSecurity.md` — **PodSecurity**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodShareProcessNamespace.md` — **PodShareProcessNamespace**
+    - `docs/reference/command-line-tools-reference/feature-gates/PodTopologyLabelsAdmission.md` — **PodTopologyLabelsAdmission**
+    - `docs/reference/command-line-tools-reference/feature-gates/PortForwardWebsockets.md` — **PortForwardWebsockets**
+    - `docs/reference/command-line-tools-reference/feature-gates/PreferNominatedNode.md` — **PreferNominatedNode**
+    - `docs/reference/command-line-tools-reference/feature-gates/PreferSameTrafficDistribution.md` — **PreferSameTrafficDistribution**
+    - `docs/reference/command-line-tools-reference/feature-gates/PreventStaticPodAPIReferences.md` — **PreventStaticPodAPIReferences**
+    - `docs/reference/command-line-tools-reference/feature-gates/ProbeTerminationGracePeriod.md` — **ProbeTerminationGracePeriod**
+    - `docs/reference/command-line-tools-reference/feature-gates/ProcMountType.md` — **ProcMountType**
+    - `docs/reference/command-line-tools-reference/feature-gates/ProxyTerminatingEndpoints.md` — **ProxyTerminatingEndpoints**
+    - `docs/reference/command-line-tools-reference/feature-gates/PVCProtection.md` — **PVCProtection**
+    - `docs/reference/command-line-tools-reference/feature-gates/QOSReserved.md` — **QOSReserved**
+    - `docs/reference/command-line-tools-reference/feature-gates/ReadOnlyAPIDataVolumes.md` — **ReadOnlyAPIDataVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/ReadWriteOncePod.md` — **ReadWriteOncePod**
+    - `docs/reference/command-line-tools-reference/feature-gates/RecoverVolumeExpansionFailure.md` — **RecoverVolumeExpansionFailure**
+    - `docs/reference/command-line-tools-reference/feature-gates/RecursiveReadOnlyMounts.md` — **RecursiveReadOnlyMounts**
+    - `docs/reference/command-line-tools-reference/feature-gates/ReduceDefaultCrashLoopBackOffDecay.md` — **ReduceDefaultCrashLoopBackOffDecay**
+    - `docs/reference/command-line-tools-reference/feature-gates/RelaxedDNSSearchValidation.md` — **RelaxedDNSSearchValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/RelaxedEnvironmentVariableValidation.md` — **RelaxedEnvironmentVariableValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/RelaxedServiceNameValidation.md` — **RelaxedServiceNameValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/ReloadKubeletServerCertificateFile.md` — **ReloadKubeletServerCertificateFile**
+    - `docs/reference/command-line-tools-reference/feature-gates/RemainingItemCount.md` — **RemainingItemCount**
+    - `docs/reference/command-line-tools-reference/feature-gates/RemoteRequestHeaderUID.md` — **RemoteRequestHeaderUID**
+    - `docs/reference/command-line-tools-reference/feature-gates/RemoveSelfLink.md` — **RemoveSelfLink**
+    - `docs/reference/command-line-tools-reference/feature-gates/RequestManagement.md` — **RequestManagement**
+    - `docs/reference/command-line-tools-reference/feature-gates/ResilientWatchCacheInitialization.md` — **ResilientWatchCacheInitialization**
+    - `docs/reference/command-line-tools-reference/feature-gates/ResourceHealthStatus.md` — **ResourceHealthStatus**
+    - `docs/reference/command-line-tools-reference/feature-gates/ResourceLimitsPriorityFunction.md` — **ResourceLimitsPriorityFunction**
+    - `docs/reference/command-line-tools-reference/feature-gates/ResourceQuotaScopeSelectors.md` — **ResourceQuotaScopeSelectors**
+    - `docs/reference/command-line-tools-reference/feature-gates/RestartAllContainersOnContainerExits.md` — **RestartAllContainersOnContainerExits**
+    - `docs/reference/command-line-tools-reference/feature-gates/RetroactiveDefaultStorageClass.md` — **RetroactiveDefaultStorageClass**
+    - `docs/reference/command-line-tools-reference/feature-gates/RetryGenerateName.md` — **RetryGenerateName**
+    - `docs/reference/command-line-tools-reference/feature-gates/RootCAConfigMap.md` — **RootCAConfigMap**
+    - `docs/reference/command-line-tools-reference/feature-gates/RotateKubeletClientCertificate.md` — **RotateKubeletClientCertificate**
+    - `docs/reference/command-line-tools-reference/feature-gates/RotateKubeletServerCertificate.md` — **RotateKubeletServerCertificate**
+    - `docs/reference/command-line-tools-reference/feature-gates/RunAsGroup.md` — **RunAsGroup**
+    - `docs/reference/command-line-tools-reference/feature-gates/RuntimeClass.md` — **RuntimeClass**
+    - `docs/reference/command-line-tools-reference/feature-gates/RuntimeClassInImageCriApi.md` — **RuntimeClassInImageCriApi**
+    - `docs/reference/command-line-tools-reference/feature-gates/ScheduleDaemonSetPods.md` — **ScheduleDaemonSetPods**
+    - `docs/reference/command-line-tools-reference/feature-gates/SchedulerAsyncAPICalls.md` — **SchedulerAsyncAPICalls**
+    - `docs/reference/command-line-tools-reference/feature-gates/SchedulerAsyncPreemption.md` — **SchedulerAsyncPreemption**
+    - `docs/reference/command-line-tools-reference/feature-gates/SchedulerPopFromBackoffQ.md` — **SchedulerPopFromBackoffQ**
+    - `docs/reference/command-line-tools-reference/feature-gates/SchedulerQueueingHints.md` — **SchedulerQueueingHints**
+    - `docs/reference/command-line-tools-reference/feature-gates/SCTPSupport.md` — **SCTPSupport**
+    - `docs/reference/command-line-tools-reference/feature-gates/SeccompDefault.md` — **SeccompDefault**
+    - `docs/reference/command-line-tools-reference/feature-gates/SecurityContextDeny.md` — **SecurityContextDeny**
+    - `docs/reference/command-line-tools-reference/feature-gates/SelectorIndex.md` — **SelectorIndex**
+    - `docs/reference/command-line-tools-reference/feature-gates/SELinuxChangePolicy.md` — **SELinuxChangePolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/SELinuxMount.md` — **SELinuxMount**
+    - `docs/reference/command-line-tools-reference/feature-gates/SELinuxMountReadWriteOncePod.md` — **SELinuxMountReadWriteOncePod**
+    - `docs/reference/command-line-tools-reference/feature-gates/SeparateCacheWatchRPC.md` — **SeparateCacheWatchRPC**
+    - `docs/reference/command-line-tools-reference/feature-gates/SeparateTaintEvictionController.md` — **SeparateTaintEvictionController**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServerSideApply.md` — **ServerSideApply**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServerSideFieldValidation.md` — **ServerSideFieldValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAccountIssuerDiscovery.md` — **ServiceAccountIssuerDiscovery**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAccountNodeAudienceRestriction.md` — **ServiceAccountNodeAudienceRestriction**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAccountTokenJTI.md` — **ServiceAccountTokenJTI**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAccountTokenNodeBinding.md` — **ServiceAccountTokenNodeBinding**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAccountTokenNodeBindingValidation.md` — **ServiceAccountTokenNodeBindingValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAccountTokenPodNodeInfo.md` — **ServiceAccountTokenPodNodeInfo**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceAppProtocol.md` — **ServiceAppProtocol**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceInternalTrafficPolicy.md` — **ServiceInternalTrafficPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceIPStaticSubrange.md` — **ServiceIPStaticSubrange**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceLBNodePortControl.md` — **ServiceLBNodePortControl**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceLoadBalancerClass.md` — **ServiceLoadBalancerClass**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceLoadBalancerFinalizer.md` — **ServiceLoadBalancerFinalizer**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceNodeExclusion.md` — **ServiceNodeExclusion**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceNodePortStaticSubrange.md` — **ServiceNodePortStaticSubrange**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceTopology.md` — **ServiceTopology**
+    - `docs/reference/command-line-tools-reference/feature-gates/ServiceTrafficDistribution.md` — **ServiceTrafficDistribution**
+    - `docs/reference/command-line-tools-reference/feature-gates/SetHostnameAsFQDN.md` — **SetHostnameAsFQDN**
+    - `docs/reference/command-line-tools-reference/feature-gates/ShardedListAndWatch.md` — **ShardedListAndWatch**
+    - `docs/reference/command-line-tools-reference/feature-gates/SidecarContainers.md` — **SidecarContainers**
+    - `docs/reference/command-line-tools-reference/feature-gates/SizeBasedListCostEstimate.md` — **SizeBasedListCostEstimate**
+    - `docs/reference/command-line-tools-reference/feature-gates/SizeMemoryBackedVolumes.md` — **SizeMemoryBackedVolumes**
+    - `docs/reference/command-line-tools-reference/feature-gates/SkipReadOnlyValidationGCE.md` — **SkipReadOnlyValidationGCE**
+    - `docs/reference/command-line-tools-reference/feature-gates/StableLoadBalancerNodeSet.md` — **StableLoadBalancerNodeSet**
+    - `docs/reference/command-line-tools-reference/feature-gates/StaleControllerConsistencyDaemonset.md` — **StaleControllerConsistencyDaemonSet**
+    - `docs/reference/command-line-tools-reference/feature-gates/StaleControllerConsistencyJob.md` — **StaleControllerConsistencyJob**
+    - `docs/reference/command-line-tools-reference/feature-gates/StaleControllerConsistencyReplicaSet.md` — **StaleControllerConsistencyReplicaSet**
+    - `docs/reference/command-line-tools-reference/feature-gates/StaleControllerConsistencyStatefulSet.md` — **StaleControllerConsistencyStatefulSet**
+    - `docs/reference/command-line-tools-reference/feature-gates/StartupProbe.md` — **StartupProbe**
+    - `docs/reference/command-line-tools-reference/feature-gates/StatefulSetAutoDeletePVC.md` — **StatefulSetAutoDeletePVC**
+    - `docs/reference/command-line-tools-reference/feature-gates/StatefulSetMinReadySeconds.md` — **StatefulSetMinReadySeconds**
+    - `docs/reference/command-line-tools-reference/feature-gates/StatefulSetRecreateStrategy.md` — **StatefulSetRecreateStrategy**
+    - `docs/reference/command-line-tools-reference/feature-gates/StatefulSetStartOrdinal.md` — **StatefulSetStartOrdinal**
+    - `docs/reference/command-line-tools-reference/feature-gates/StorageCapacityScoring.md` — **StorageCapacityScoring**
+    - `docs/reference/command-line-tools-reference/feature-gates/StorageNamespaceIndex.md` — **StorageNamespaceIndex**
+    - `docs/reference/command-line-tools-reference/feature-gates/StorageObjectInUseProtection.md` — **StorageObjectInUseProtection**
+    - `docs/reference/command-line-tools-reference/feature-gates/StorageVersionAPI.md` — **StorageVersionAPI**
+    - `docs/reference/command-line-tools-reference/feature-gates/StorageVersionHash.md` — **StorageVersionHash**
+    - `docs/reference/command-line-tools-reference/feature-gates/StorageVersionMigrator.md` — **StorageVersionMigrator**
+    - `docs/reference/command-line-tools-reference/feature-gates/StreamingCollectionEncodingToJSON.md` — **StreamingCollectionEncodingToJSON**
+    - `docs/reference/command-line-tools-reference/feature-gates/StreamingCollectionEncodingToProtobuf.md` — **StreamingCollectionEncodingToProtobuf**
+    - `docs/reference/command-line-tools-reference/feature-gates/StreamingProxyRedirects.md` — **StreamingProxyRedirects**
+    - `docs/reference/command-line-tools-reference/feature-gates/StrictCostEnforcementForVAP.md` — **StrictCostEnforcementForVAP**
+    - `docs/reference/command-line-tools-reference/feature-gates/StrictCostEnforcementForWebhooks.md` — **StrictCostEnforcementForWebhooks**
+    - `docs/reference/command-line-tools-reference/feature-gates/StrictIPCIDRValidation.md` — **StrictIPCIDRValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/StructuredAuthenticationConfiguration.md` — **StructuredAuthenticationConfiguration**
+    - `docs/reference/command-line-tools-reference/feature-gates/StructuredAuthenticationConfigurationEgressSelector.md` — **StructuredAuthenticationConfigurationEgressSelector**
+    - `docs/reference/command-line-tools-reference/feature-gates/StructuredAuthenticationConfigurationJWKSMetrics.md` — **StructuredAuthenticationConfigurationJWKSMetrics**
+    - `docs/reference/command-line-tools-reference/feature-gates/StructuredAuthorizationConfiguration.md` — **StructuredAuthorizationConfiguration**
+    - `docs/reference/command-line-tools-reference/feature-gates/SupplementalGroupsPolicy.md` — **SupplementalGroupsPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/SupportIPVSProxyMode.md` — **SupportIPVSProxyMode**
+    - `docs/reference/command-line-tools-reference/feature-gates/SupportNodePidsLimit.md` — **SupportNodePidsLimit**
+    - `docs/reference/command-line-tools-reference/feature-gates/SupportPodPidsLimit.md` — **SupportPodPidsLimit**
+    - `docs/reference/command-line-tools-reference/feature-gates/SuspendJob.md` — **SuspendJob**
+    - `docs/reference/command-line-tools-reference/feature-gates/Sysctls.md` — **Sysctls**
+    - `docs/reference/command-line-tools-reference/feature-gates/SystemdWatchdog.md` — **SystemdWatchdog**
+    - `docs/reference/command-line-tools-reference/feature-gates/TaintBasedEvictions.md` — **TaintBasedEvictions**
+    - `docs/reference/command-line-tools-reference/feature-gates/TaintNodesByCondition.md` — **TaintNodesByCondition**
+    - `docs/reference/command-line-tools-reference/feature-gates/TaintTolerationComparisonOperators.md` — **TaintTolerationComparisonOperators**
+    - `docs/reference/command-line-tools-reference/feature-gates/TokenRequest.md` — **TokenRequest**
+    - `docs/reference/command-line-tools-reference/feature-gates/TokenRequestProjection.md` — **TokenRequestProjection**
+    - `docs/reference/command-line-tools-reference/feature-gates/TokenRequestServiceAccountUIDValidation.md` — **TokenRequestServiceAccountUIDValidation**
+    - `docs/reference/command-line-tools-reference/feature-gates/TopologyAwareHints.md` — **TopologyAwareHints**
+    - `docs/reference/command-line-tools-reference/feature-gates/TopologyAwareWorkloadScheduling.md` — **TopologyAwareWorkloadScheduling**
+    - `docs/reference/command-line-tools-reference/feature-gates/TopologyManager.md` — **TopologyManager**
+    - `docs/reference/command-line-tools-reference/feature-gates/TopologyManagerPolicyAlphaOptions.md` — **TopologyManagerPolicyAlphaOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/TopologyManagerPolicyBetaOptions.md` — **TopologyManagerPolicyBetaOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/TopologyManagerPolicyOptions.md` — **TopologyManagerPolicyOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/TranslateStreamCloseWebsocketRequests.md` — **TranslateStreamCloseWebsocketRequests**
+    - `docs/reference/command-line-tools-reference/feature-gates/TTLAfterFinished.md` — **TTLAfterFinished**
+    - `docs/reference/command-line-tools-reference/feature-gates/UnauthenticatedHTTP2DOSMitigation.md` — **UnauthenticatedHTTP2DOSMitigation**
+    - `docs/reference/command-line-tools-reference/feature-gates/UnknownVersionInteroperabilityProxy.md` — **UnknownVersionInteroperabilityProxy**
+    - `docs/reference/command-line-tools-reference/feature-gates/UnlockWhileProcessingFIFO.md` — **UnlockWhileProcessingFIFO**
+    - `docs/reference/command-line-tools-reference/feature-gates/UserNamespacesHostNetworkSupport.md` — **UserNamespacesHostNetworkSupport**
+    - `docs/reference/command-line-tools-reference/feature-gates/UserNamespacesPodSecurityStandards.md` — **UserNamespacesPodSecurityStandards**
+    - `docs/reference/command-line-tools-reference/feature-gates/UserNamespacesStatelessPodsSupport.md` — **UserNamespacesStatelessPodsSupport**
+    - `docs/reference/command-line-tools-reference/feature-gates/UserNamespacesSupport.md` — **UserNamespacesSupport**
+    - `docs/reference/command-line-tools-reference/feature-gates/ValidateProxyRedirects.md` — **ValidateProxyRedirects**
+    - `docs/reference/command-line-tools-reference/feature-gates/ValidatingAdmissionPolicy.md` — **ValidatingAdmissionPolicy**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeAttributesClass.md` — **VolumeAttributesClass**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeBindMountOptions.md` — **VolumeBindMountOptions**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeCapacityPriority.md` — **VolumeCapacityPriority**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeLimitScaling.md` — **VolumeLimitScaling**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumePVCDataSource.md` — **VolumePVCDataSource**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeScheduling.md` — **VolumeScheduling**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeSnapshotDataSource.md` — **VolumeSnapshotDataSource**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeSubpath.md` — **VolumeSubpath**
+    - `docs/reference/command-line-tools-reference/feature-gates/VolumeSubpathEnvExpansion.md` — **VolumeSubpathEnvExpansion**
+    - `docs/reference/command-line-tools-reference/feature-gates/WarningHeaders.md` — **WarningHeaders**
+    - `docs/reference/command-line-tools-reference/feature-gates/WatchBookmark.md` — **WatchBookmark**
+    - `docs/reference/command-line-tools-reference/feature-gates/WatchCacheInitializationPostStartHook.md` — **WatchCacheInitializationPostStartHook**
+    - `docs/reference/command-line-tools-reference/feature-gates/WatchFromStorageWithoutResourceVersion.md` — **WatchFromStorageWithoutResourceVersion**
+    - `docs/reference/command-line-tools-reference/feature-gates/WatchList.md` — **WatchList**
+    - `docs/reference/command-line-tools-reference/feature-gates/WatchListClient.md` — **WatchListClient**
+    - `docs/reference/command-line-tools-reference/feature-gates/WatchListCompression.md` — **WatchListCompression**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsCPUAndMemoryAffinity.md` — **WindowsCPUAndMemoryAffinity**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsEndpointSliceProxying.md` — **WindowsEndpointSliceProxying**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsGMSA.md` — **WindowsGMSA**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsGracefulNodeShutdown.md` — **WindowsGracefulNodeShutdown**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsHostNetwork.md` — **WindowsHostNetwork**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsHostProcessContainers.md` — **WindowsHostProcessContainers**
+    - `docs/reference/command-line-tools-reference/feature-gates/WindowsRunAsUserName.md` — **WindowsRunAsUserName**
+    - `docs/reference/command-line-tools-reference/feature-gates/WinDSR.md` — **WinDSR**
+    - `docs/reference/command-line-tools-reference/feature-gates/WinOverlay.md` — **WinOverlay**
+    - `docs/reference/command-line-tools-reference/feature-gates/WorkloadAwarePreemption.md` — **WorkloadAwarePreemption**
+    - `docs/reference/command-line-tools-reference/feature-gates/WorkloadWithJob.md` — **WorkloadWithJob**
+    - `docs/reference/command-line-tools-reference/feature-gates/ZeroLimitedNominalConcurrencyShares.md` — **ZeroLimitedNominalConcurrencyShares**
+  - **Feature Gates (removed)** (`docs/reference/command-line-tools-reference/feature-gates-removed/index.md`, 1 pages)
+  - `docs/reference/command-line-tools-reference/kube-apiserver.md` — **kube-apiserver**
+  - `docs/reference/command-line-tools-reference/kube-controller-manager.md` — **kube-controller-manager**
+  - `docs/reference/command-line-tools-reference/kube-proxy.md` — **kube-proxy**
+  - `docs/reference/command-line-tools-reference/kube-scheduler.md` — **kube-scheduler**
+  - `docs/reference/command-line-tools-reference/kubelet.md` — **kubelet**
+- **Debug cluster** (`docs/reference/debug-cluster/_index.md`, 2 pages)
+  - `docs/reference/debug-cluster/flow-control.md` — **Flow control**
+- **Configuration APIs** (`docs/reference/config-api/_index.md`, 23 pages)
+  - `docs/reference/config-api/client-authentication.v1.md` — **Client Authentication (v1)**
+  - `docs/reference/config-api/client-authentication.v1beta1.md` — **Client Authentication (v1beta1)**
+  - `docs/reference/config-api/apiserver-eventratelimit.v1alpha1.md` — **Event Rate Limit Configuration (v1alpha1)**
+  - `docs/reference/config-api/imagepolicy.v1alpha1.md` — **Image Policy API (v1alpha1)**
+  - `docs/reference/config-api/apiserver-admission.v1.md` — **kube-apiserver Admission (v1)**
+  - `docs/reference/config-api/apiserver-audit.v1.md` — **kube-apiserver Audit Configuration (v1)**
+  - `docs/reference/config-api/apiserver-config.v1.md` — **kube-apiserver Configuration (v1)**
+  - `docs/reference/config-api/apiserver-config.v1alpha1.md` — **kube-apiserver Configuration (v1alpha1)**
+  - `docs/reference/config-api/apiserver-config.v1beta1.md` — **kube-apiserver Configuration (v1beta1)**
+  - `docs/reference/config-api/kube-controller-manager-config.v1alpha1.md` — **kube-controller-manager Configuration (v1alpha1)**
+  - `docs/reference/config-api/kube-proxy-config.v1alpha1.md` — **kube-proxy Configuration (v1alpha1)**
+  - `docs/reference/config-api/kube-scheduler-config.v1.md` — **kube-scheduler Configuration (v1)**
+  - `docs/reference/config-api/kubeadm-config.v1beta3.md` — **kubeadm Configuration (v1beta3)**
+  - `docs/reference/config-api/kubeadm-config.v1beta4.md` — **kubeadm Configuration (v1beta4)**
+  - `docs/reference/config-api/kubeconfig.v1.md` — **kubeconfig (v1)**
+  - `docs/reference/config-api/kubelet-config.v1.md` — **Kubelet Configuration (v1)**
+  - `docs/reference/config-api/kubelet-config.v1alpha1.md` — **Kubelet Configuration (v1alpha1)**
+  - `docs/reference/config-api/kubelet-config.v1beta1.md` — **Kubelet Configuration (v1beta1)**
+  - `docs/reference/config-api/kubelet-credentialprovider.v1.md` — **Kubelet CredentialProvider (v1)**
+  - `docs/reference/config-api/kuberc.v1alpha1.md` — **kuberc (v1alpha1)**
+  - `docs/reference/config-api/kuberc.v1beta1.md` — **kuberc (v1beta1)**
+  - `docs/reference/config-api/apiserver-webhookadmission.v1.md` — **WebhookAdmission Configuration (v1)**
+- **External APIs** (`docs/reference/external-api/_index.md`, 5 pages)
+  - `docs/reference/external-api/custom-metrics.v1beta2.md` — **Kubernetes Custom Metrics (v1beta2)**
+  - `docs/reference/external-api/external-metrics.v1beta1.md` — **Kubernetes External Metrics (v1beta1)**
+  - `docs/reference/external-api/metrics.v1.md` — **Kubernetes Metrics (v1)**
+  - `docs/reference/external-api/metrics.v1beta1.md` — **Kubernetes Metrics (v1beta1)**
+- **Kubelet APIs** (`docs/reference/kubelet-api/_index.md`, 2 pages)
+  - `docs/reference/kubelet-api/stats.v1alpha1.md` — **Kubelet Summary API (v1alpha1)**
+- **Scheduling** (`docs/reference/scheduling/_index.md`, 3 pages)
+  - `docs/reference/scheduling/config.md` — **Scheduler Configuration**
+  - `docs/reference/scheduling/policies.md` — **Scheduling Policies**
+- **Other Tools** (`docs/reference/tools/_index.md`, 1 pages)

@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Convert kubernetes/website content/en/docs (Hugo) into plain Markdown pages
+for a Progress knowledge base.
+
+Usage: python3 -I convert.py <website-repo> <out-dir>
+"""
+import os
+import re
+import sys
+import json
+import posixpath
+from urllib.parse import urljoin
+
+import yaml
+
+REPO = os.path.abspath(sys.argv[1])
+OUT = os.path.abspath(sys.argv[2])
+DOCS = os.path.join(REPO, "content/en/docs")
+EXAMPLES = os.path.join(REPO, "content/en/examples")
+INCLUDES = os.path.join(REPO, "content/en/includes")
+SITE = "https://kubernetes.io"
+
+# ---------------------------------------------------------------- versions
+hugo = open(os.path.join(REPO, "hugo.toml"), encoding="utf-8").read()
+LATEST = re.search(r'^latest\s*=\s*"v?([\d.]+)"', hugo, re.M).group(1)  # "1.37"
+MAJOR, MINOR = (int(x) for x in LATEST.split("."))
+schedule = yaml.safe_load(open(os.path.join(REPO, "data/releases/schedule.yaml"), encoding="utf-8"))
+PATCH = LATEST + ".0"
+for s in schedule.get("schedules", []):
+    if str(s.get("release")) == LATEST and s.get("previousPatches"):
+        PATCH = s["previousPatches"][0]["release"]
+        break
+
+# ---------------------------------------------------------------- i18n
+i18n = {}
+cur = None
+for line in open(os.path.join(REPO, "i18n/en/en.toml"), encoding="utf-8"):
+    m = re.match(r"^\[(\w+)\]", line)
+    if m:
+        cur = m.group(1)
+        continue
+    m = re.match(r'^other\s*=\s*"(.*)"\s*$', line)
+    if m and cur:
+        i18n[cur] = m.group(1)
+
+
+def T(key, default=""):
+    return i18n.get(key, default)
+
+
+# ---------------------------------------------------------------- helpers
+FM_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?", re.S)
+
+
+def split_fm(text):
+    m = FM_RE.match(text)
+    if not m:
+        return {}, text
+    try:
+        fm = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError:
+        fm = {}
+    if not isinstance(fm, dict):
+        fm = {}
+    return fm, text[m.end():]
+
+
+def attrs(s):
+    """Parse shortcode attributes: key="v" key=v and positional "v"."""
+    out, pos = {}, []
+    for m in re.finditer(r'(\w[\w-]*)\s*=\s*"((?:[^"\\]|\\.)*)"|(\w[\w-]*)\s*=\s*([^\s"]+)|"((?:[^"\\]|\\.)*)"|(\S+)', s):
+        if m.group(1):
+            out[m.group(1)] = m.group(2)
+        elif m.group(3):
+            out[m.group(3)] = m.group(4)
+        elif m.group(5) is not None:
+            pos.append(m.group(5))
+        elif m.group(6):
+            pos.append(m.group(6))
+    return out, pos
+
+
+LANG_BY_EXT = {
+    ".yaml": "yaml", ".yml": "yaml", ".json": "json", ".sh": "shell", ".py": "python",
+    ".go": "go", ".conf": "", ".txt": "", ".service": "ini", ".toml": "toml",
+    ".cel": "", ".rego": "rego", ".tf": "hcl", ".js": "javascript", ".cfg": "ini",
+}
+
+
+def fence(code, lang=""):
+    ticks = "```"
+    while ticks in code:
+        ticks += "`"
+    return f"\n{ticks}{lang}\n{code.rstrip()}\n{ticks}\n"
+
+
+# ---------------------------------------------------------------- glossary
+GLOSS = {}
+gdir = os.path.join(DOCS, "reference/glossary")
+for f in sorted(os.listdir(gdir)):
+    if not f.endswith(".md") or f.startswith("_") or f == "index.md":
+        continue
+    fm, body = split_fm(open(os.path.join(gdir, f), encoding="utf-8").read())
+    tid = fm.get("id") or f[:-3]
+    parts = re.split(r"<!--\s*more\s*-->", body, maxsplit=1)
+    short = parts[0].strip()
+    long = parts[1].strip() if len(parts) > 1 else ""
+    GLOSS[tid] = {
+        "title": fm.get("title", tid),
+        "short": short,
+        "long": long,
+        "full_link": fm.get("full_link", ""),
+        "aka": fm.get("aka") or [],
+        "tags": fm.get("tags") or [],
+        "short_description": fm.get("short_description", ""),
+    }
+
+# ---------------------------------------------------------------- feature gates
+FG = []
+fgdir = os.path.join(DOCS, "reference/command-line-tools-reference/feature-gates")
+if os.path.isdir(fgdir):
+    for f in sorted(os.listdir(fgdir)):
+        if not f.endswith(".md") or f.startswith("_"):
+            continue
+        fm, body = split_fm(open(os.path.join(fgdir, f), encoding="utf-8").read())
+        FG.append((fm.get("title", f[:-3]), fm.get("_build", {}), fm.get("stages") or [], body.strip(), fm.get("removed")))
+
+
+def feature_gate_table():
+    rows = ["| Feature gate | Stage | Default | Since | Until |", "|---|---|---|---|---|"]
+    for title, _b, stages, _body, removed in FG:
+        for st in stages:
+            rows.append(f"| `{title}` | {st.get('stage','')} | {st.get('defaultValue','')} | {st.get('fromVersion','')} | {st.get('toVersion','')} |")
+    return "\n" + "\n".join(rows) + "\n"
+
+
+# ---------------------------------------------------------------- shortcode engine
+SC_OPEN = r"\{\{[<%]-?\s*"
+SC_CLOSE = r"\s*-?[>%]\}\}"
+
+
+def skew(pos):
+    if not pos:
+        return LATEST
+    kind = pos[0]
+    sep = pos[2] if len(pos) > 2 else "."
+    if kind in ("currentVersion", "latestVersion"):
+        return f"{MAJOR}{sep}{MINOR}" if sep != "." else LATEST
+    if kind == "nextMinorVersion":
+        return f"{MAJOR}.{MINOR + 1}"
+    if kind == "prevMinorVersion":
+        return f"{MAJOR}.{MINOR - 1}"
+    if kind == "oldestMinorVersion":
+        return f"{MAJOR}.{MINOR - 2}"
+    if kind in ("currentVersionAddMinor", "latestVersionAddMinor"):
+        try:
+            n = int(pos[1])
+        except (IndexError, ValueError):
+            n = 0
+        return f"{MAJOR}{sep}{MINOR + n}"
+    if kind == "currentPatchVersion":
+        return PATCH
+    return LATEST
+
+
+def gloss_title(tid):
+    g = GLOSS.get(tid)
+    return g["title"] if g else tid
+
+
+def strip_md_inline(s):
+    return s.strip()
+
+
+def blockquote(label, inner):
+    inner = inner.strip("\n")
+    lines = inner.splitlines() or [""]
+    out = [f"> **{label}:**"] + [("> " + l) if l.strip() else ">" for l in lines]
+    return "\n" + "\n".join(out) + "\n"
+
+
+PAIRED_BLOCKS = ["note", "caution", "warning", "alert", "comment", "highlight", "mermaid",
+                 "details", "table", "tabs", "tab", "example", "tutorials/carousel",
+                 "tutorials/modules", "pageinfo", "codenew"]
+
+
+class Ctx:
+    def __init__(self, page_url, fm, src_dir):
+        self.page_url = page_url
+        self.fm = fm
+        self.src_dir = src_dir
+        self.unknown = set()
+
+
+def resolve_url(ctx, target):
+    t = target.strip()
+    if not t or t.startswith(("http://", "https://", "mailto:", "#")):
+        return t
+    if t.startswith("/"):
+        return SITE + t
+    return urljoin(SITE + ctx.page_url, t)
+
+
+def code_sample(ctx, a, pos):
+    f = a.get("file") or (pos[0] if pos else "")
+    path = os.path.join(EXAMPLES, f)
+    if not os.path.isfile(path):
+        return f"\n*(example file `{f}` not found)*\n"
+    code = open(path, encoding="utf-8", errors="replace").read()
+    lang = a.get("language") or LANG_BY_EXT.get(os.path.splitext(f)[1], "")
+    url = f"{SITE}/examples/{f}"
+    return f"\n`{f}` ([source]({url})):\n" + fence(code, lang)
+
+
+def include(ctx, name, depth):
+    cands = [os.path.join(INCLUDES, name), os.path.join(INCLUDES, name + ".md"),
+             os.path.join(ctx.src_dir, name), os.path.join(ctx.src_dir, name + ".md")]
+    for c in cands:
+        if os.path.isfile(c):
+            fm, body = split_fm(open(c, encoding="utf-8").read())
+            sub = Ctx(ctx.page_url, ctx.fm, os.path.dirname(c))
+            out = convert_body(body, sub, depth + 1)
+            ctx.unknown |= sub.unknown
+            return "\n" + out.strip() + "\n"
+    if os.path.isdir(os.path.join(ctx.src_dir, name)):
+        c = os.path.join(ctx.src_dir, name, "_index.md")
+        if os.path.isfile(c):
+            fm, body = split_fm(open(c, encoding="utf-8").read())
+            sub = Ctx(ctx.page_url, ctx.fm, os.path.dirname(c))
+            return "\n" + convert_body(body, sub, depth + 1).strip() + "\n"
+    return f"\n*(included content `{name}` not found)*\n"
+
+
+def single(ctx, name, argstr, depth):
+    a, pos = attrs(argstr)
+    if name in ("ref", "relref"):
+        return resolve_url(ctx, pos[0] if pos else "")
+    if name == "glossary_tooltip":
+        return a.get("text") or gloss_title(a.get("term_id", ""))
+    if name == "glossary_definition":
+        g = GLOSS.get(a.get("term_id", ""))
+        if not g:
+            return ""
+        txt = g["short"]
+        if a.get("length") == "all" and g["long"]:
+            txt = txt + "\n\n" + g["long"]
+        txt = convert_body(txt, ctx, depth + 1).strip()
+        pre = a.get("prepend", "")
+        if pre:
+            first = txt[:1].lower() + txt[1:]
+            txt = pre.rstrip() + " " + first
+        return txt
+    if name == "heading":
+        key = (pos[0] if pos else "") + "_heading"
+        return T(key, pos[0] if pos else "")
+    if name == "param":
+        key = pos[0] if pos else ""
+        if key == "version":
+            return "v" + LATEST
+        if key == "fullversion":
+            return "v" + PATCH
+        return str(ctx.fm.get(key, "v" + LATEST))
+    if name in ("latest-version",):
+        return "v" + LATEST
+    if name in ("latest-semver",):
+        return "v" + PATCH
+    if name == "skew":
+        return skew(pos)
+    if name == "release-branch":
+        return f"release-{LATEST}"
+    if name == "feature-state":
+        st = a.get("state", "")
+        v = a.get("for_k8s_version", "v" + LATEST)
+        fgn = a.get("feature_gate_name")
+        if fgn and not st:
+            for title, _b, stages, _body, _r in FG:
+                if title == fgn and stages:
+                    last = stages[-1]
+                    st = last.get("stage", "")
+                    v = str(last.get("fromVersion", v))
+                    break
+        if not v.startswith("v"):
+            v = "v" + v
+        fg = a.get("feature_gate_name")
+        extra = f" (feature gate `{fg}`)" if fg else ""
+        return f"\n*Feature state: `Kubernetes {v} [{st}]`{extra}*\n"
+    if name in ("code_sample", "codenew"):
+        return code_sample(ctx, a, pos)
+    if name == "include":
+        return include(ctx, pos[0] if pos else "", depth)
+    if name == "version-check":
+        mv = ctx.fm.get("min-kubernetes-server-version")
+        msg = ""
+        if mv:
+            msg = f"Your Kubernetes server must be at or later than version {mv}. "
+        return msg + "To check the version, enter `kubectl version`."
+    if name == "figure":
+        src = a.get("src", "")
+        label = a.get("title") or a.get("alt") or a.get("caption") or "figure"
+        cap = a.get("caption", "")
+        s = f"\n*[Figure: {label}]({resolve_url(ctx, src)})*"
+        if cap and cap != label:
+            s += f" — {cap}"
+        return s + "\n"
+    if name == "api-reference":
+        page = a.get("page", "")
+        anchor = a.get("anchor", "")
+        url = f"{SITE}/docs/reference/kubernetes-api/{page}/" + (f"#{anchor}" if anchor else "")
+        return f"[{page.split('/')[-1]} API reference]({url})"
+    if name == "page-api-reference":
+        kind = a.get("kind", "")
+        return f"*API reference for {kind}: see docs/reference/kubernetes-api/.*" if kind else ""
+    if name in ("feature-gate-table", "feature-gate-list"):
+        return feature_gate_table()
+    if name == "feature-gate-description":
+        return ""
+    if name == "thirdparty-content":
+        return "\n> **Note:** This section links to third party projects that provide functionality required by Kubernetes. The Kubernetes project authors aren't responsible for these projects.\n"
+    if name == "dockershim-removal":
+        return "\n> **Note:** Dockershim has been removed from the Kubernetes project as of release 1.24.\n"
+    if name == "legacy-repos-deprecation":
+        return "\n> **Note:** The legacy package repositories (apt.kubernetes.io and yum.kubernetes.io) have been deprecated and frozen; use pkgs.k8s.io.\n"
+    if name in ("latest-release-notes",):
+        return f"https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-{LATEST}.md"
+    if name in ("doc-versions-list", "cve-feed", "cncf-landscape", "kat-button", "docs/latest-version-list"):
+        return ""
+    if name == "tab":
+        nm = a.get("name", "")
+        body = include(ctx, a["include"], depth) if a.get("include") else ""
+        return f"\n**{nm}:**\n\n{body.strip()}\n"
+    if name == "link":
+        return f"[{a.get('text', '')}]({resolve_url(ctx, a.get('url', ''))})"
+    if name in ("tutorials/module", "tutorials/carousel-item"):
+        t = a.get("title") or a.get("alt") or a.get("caption") or ""
+        if a.get("path"):
+            return f"\n- [{t}]({resolve_url(ctx, a['path'])})\n"
+        return f"\n- {t}\n" if t else ""
+    ctx.unknown.add(name)
+    return ""
+
+
+def paired(ctx, name, argstr, inner, depth):
+    a, pos = attrs(argstr)
+    inner_c = convert_body(inner, ctx, depth + 1)
+    if name in ("note", "caution", "warning"):
+        return blockquote(name.capitalize(), inner_c)
+    if name == "alert":
+        return blockquote(a.get("title") or "Note", inner_c)
+    if name == "comment":
+        return ""
+    if name in ("highlight", "codenew"):
+        lang = pos[0] if pos else a.get("language", "")
+        return fence(inner.strip("\n"), lang)
+    if name == "mermaid":
+        return fence(inner.strip("\n"), "mermaid")
+    if name == "details":
+        return f"\n**{a.get('summary', 'Details')}**\n\n{inner_c.strip()}\n"
+    if name == "table":
+        cap = a.get("caption", "")
+        return (f"\n*{cap}*\n" if cap else "") + inner_c
+    if name == "tab":
+        nm = a.get("name", "")
+        if a.get("include"):
+            inner_c = include(ctx, a["include"], depth) + inner_c
+        if a.get("codelang"):
+            inner_c = fence(inner.strip("\n"), a["codelang"])
+        return f"\n**{nm}:**\n\n{inner_c.strip()}\n"
+    return inner_c
+
+
+TOKEN = re.compile(SC_OPEN + r"(/?)\s*([A-Za-z_][\w/-]*)(.*?)" + SC_CLOSE, re.S)
+
+
+def convert_body(text, ctx, depth=0):
+    if depth > 6:
+        return text
+    out = []
+    i = 0
+    while True:
+        m = TOKEN.search(text, i)
+        if not m:
+            out.append(text[i:])
+            break
+        out.append(text[i:m.start()])
+        closing, name, argstr = m.group(1), m.group(2), m.group(3)
+        if closing:
+            # stray closing tag: drop
+            i = m.end()
+            continue
+        if name in PAIRED_BLOCKS or (name not in ("ref", "relref") and re.search(SC_OPEN + r"/\s*" + re.escape(name) + SC_CLOSE, text[m.end():])):
+            # find matching close, handling nesting of the same name
+            j = m.end()
+            level = 1
+            pat = re.compile(SC_OPEN + r"(/?)\s*" + re.escape(name) + r"(\s.*?)?" + SC_CLOSE, re.S)
+            end = None
+            for mm in pat.finditer(text, j):
+                if mm.group(1):
+                    level -= 1
+                    if level == 0:
+                        end = mm
+                        break
+                elif not (mm.group(0).rstrip("}%>").rstrip().endswith("/")):
+                    level += 1
+            if end is not None and argstr.strip().endswith("/") is False:
+                inner = text[m.end():end.start()]
+                out.append(paired(ctx, name, argstr, inner, depth))
+                i = end.end()
+                continue
+        out.append(single(ctx, name, argstr.rstrip("/"), depth))
+        i = m.end()
+    res = "".join(out)
+    return res
+
+
+LINK = re.compile(r"(\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))")
+REFDEF = re.compile(r"^(\s*\[[^\]]+\]:\s*)(\S+)", re.M)
+
+
+def fix_links(text, ctx):
+    # skip fenced code blocks
+    parts = re.split(r"(```.*?```)", text, flags=re.S)
+    for k in range(0, len(parts), 2):
+        p = parts[k]
+        p = LINK.sub(lambda m: m.group(1) + resolve_url(ctx, m.group(2)) + m.group(3), p)
+        p = REFDEF.sub(lambda m: m.group(1) + resolve_url(ctx, m.group(2)), p)
+        p = re.sub(r'(href=")(/[^"]*)"', lambda m: m.group(1) + SITE + m.group(2) + '"', p)
+        p = re.sub(r'(src=")(/[^"]*)"', lambda m: m.group(1) + SITE + m.group(2) + '"', p)
+        parts[k] = p
+    return "".join(parts)
+
+
+# ---------------------------------------------------------------- walk
+SKIP_DIRS = {"images", "doc-contributor-tools", "home"}
+SKIP_FILES = {"test.md", "OWNERS"}
+
+pages = []
+unknown_all = {}
+for root, dirs, files in os.walk(DOCS):
+    rel_root = os.path.relpath(root, DOCS)
+    parts = [] if rel_root == "." else rel_root.split(os.sep)
+    if parts and parts[0] in SKIP_DIRS:
+        dirs[:] = []
+        continue
+    if rel_root.replace(os.sep, "/") == "reference/glossary":
+        dirs[:] = []
+        continue
+    dirs.sort()
+    for f in sorted(files):
+        if not f.endswith(".md") or f in SKIP_FILES:
+            continue
+        src = os.path.join(root, f)
+        raw = open(src, encoding="utf-8", errors="replace").read()
+        fm, body = split_fm(raw)
+        if fm.get("headless") or (fm.get("_build") or {}).get("render") in ("never", False):
+            # headless snippets are pulled in by include; keep feature-gate pages though
+            if "feature-gates" not in rel_root:
+                continue
+        rel_dir = "" if rel_root == "." else rel_root.replace(os.sep, "/")
+        if f == "_index.md" or f == "index.md":
+            url = "/docs/" + (rel_dir + "/" if rel_dir else "")
+        else:
+            slug = fm.get("slug") or f[:-3]
+            url = "/docs/" + (rel_dir + "/" if rel_dir else "") + slug + "/"
+        if fm.get("url"):
+            url = fm["url"] if str(fm["url"]).startswith("/") else "/" + str(fm["url"])
+        ctx = Ctx(url, fm, root)
+        text = convert_body(body, ctx)
+        text = fix_links(text, ctx)
+        text = text.replace("{{</*", "{{<").replace("*/>}}", ">}}").replace("{{%/*", "{{%").replace("*/%}}", "%}}")
+        text = re.sub(r"<!--\s*(overview|body|lessoncontent|options|whatsnext|prerequisites|objectives|cleanup|steps|discussion|tutorial|capture.*?)\s*-->", "", text)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+        title = str(fm.get("title") or fm.get("linkTitle") or f[:-3])
+        desc = fm.get("description") or ""
+        if isinstance(desc, str):
+            desc = " ".join(desc.split())
+        else:
+            desc = ""
+        out_rel = "docs/" + (rel_dir + "/" if rel_dir else "") + f
+        section = parts[0] if parts else ""
+        header = [f"# {title}", ""]
+        meta = f"> Source: [{SITE}{url}]({SITE}{url}) · Kubernetes v{LATEST} official docs (kubernetes/website)"
+        header.append(meta)
+        if fm.get("content_type"):
+            header[-1] += f" · type: {fm['content_type']}"
+        header.append("")
+        if desc:
+            header += [desc, ""]
+        page = "\n".join(header) + "\n" + text
+        dst = os.path.join(OUT, out_rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        open(dst, "w", encoding="utf-8").write(page)
+        w = fm.get("weight")
+        try:
+            w = float(w)
+        except (TypeError, ValueError):
+            w = 9999.0
+        pages.append({
+            "path": out_rel, "url": SITE + url, "title": title,
+            "linkTitle": str(fm.get("linkTitle") or title), "description": desc,
+            "weight": w, "dir": rel_dir, "index": f in ("_index.md", "index.md"),
+            "content_type": fm.get("content_type", ""), "chars": len(page),
+        })
+        for u in ctx.unknown:
+            unknown_all.setdefault(u, []).append(out_rel)
+
+# ---------------------------------------------------------------- examples as pages
+ex_pages = []
+for root, dirs, files in os.walk(EXAMPLES):
+    dirs.sort()
+    for f in sorted(files):
+        if f in ("OWNERS",) or f.endswith((".go", "_test.go")) and "test" in f:
+            continue
+        src = os.path.join(root, f)
+        rel = os.path.relpath(src, EXAMPLES).replace(os.sep, "/")
+        if os.path.getsize(src) > 300_000:
+            continue
+        try:
+            code = open(src, encoding="utf-8").read()
+        except UnicodeDecodeError:
+            continue
+        lang = LANG_BY_EXT.get(os.path.splitext(f)[1], "")
+        body = f"# {rel}\n\n> Source: [{SITE}/examples/{rel}]({SITE}/examples/{rel}) · example file from the Kubernetes docs (content/en/examples)\n" + fence(code, lang)
+        out_rel = f"examples/{rel}.md"
+        dst = os.path.join(OUT, out_rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        open(dst, "w", encoding="utf-8").write(body)
+        ex_pages.append(rel)
+
+json.dump({"latest": LATEST, "patch": PATCH, "pages": pages, "examples": ex_pages,
+           "glossary": GLOSS, "unknown_shortcodes": {k: v[:5] for k, v in unknown_all.items()}},
+          open(os.path.join(OUT, "_build.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(f"pages={len(pages)} examples={len(ex_pages)} glossary={len(GLOSS)} version={LATEST} patch={PATCH}")
+print("unknown shortcodes:", {k: len(v) for k, v in unknown_all.items()})

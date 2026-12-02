@@ -1,0 +1,25 @@
+# service/networking/run-my-nginx.yaml
+
+> Source: [https://kubernetes.io/examples/service/networking/run-my-nginx.yaml](https://kubernetes.io/examples/service/networking/run-my-nginx.yaml) · example file from the Kubernetes docs (content/en/examples)
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-nginx
+spec:
+  selector:
+    matchLabels:
+      run: my-nginx
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        run: my-nginx
+    spec:
+      containers:
+      - name: my-nginx
+        image: nginx
+        ports:
+        - containerPort: 80
+```

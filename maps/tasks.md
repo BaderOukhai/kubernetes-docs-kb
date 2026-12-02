@@ -1,0 +1,225 @@
+# Carte détaillée : Tasks
+
+> Généré depuis kubernetes/website (0458d99, 2026-12-01) · Kubernetes v1.37. Ne pas modifier à la main.
+
+Faire : procédures pas à pas pour une opération précise.
+
+Chaque ligne : chemin de la page dans la base — titre — description officielle.
+
+- `docs/tasks/_index.md` — **Tasks** (page d'accueil de la section)
+- **Install Tools** (`docs/tasks/tools/_index.md`, 4 pages) — Set up Kubernetes tools on your computer.
+  - `docs/tasks/tools/install-kubectl-linux.md` — **Install and Set Up kubectl on Linux**
+  - `docs/tasks/tools/install-kubectl-macos.md` — **Install and Set Up kubectl on macOS**
+  - `docs/tasks/tools/install-kubectl-windows.md` — **Install and Set Up kubectl on Windows**
+- **Administer a Cluster** (`docs/tasks/administer-cluster/_index.md`, 71 pages) — Learn common tasks for administering a cluster.
+  - **Administration with kubeadm** (`docs/tasks/administer-cluster/kubeadm/_index.md`, 9 pages)
+    - `docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md` — **Adding Linux worker nodes**
+    - `docs/tasks/administer-cluster/kubeadm/adding-windows-nodes.md` — **Adding Windows worker nodes**
+    - `docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md` — **Upgrading kubeadm clusters**
+    - `docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md` — **Upgrading Linux nodes**
+    - `docs/tasks/administer-cluster/kubeadm/upgrading-windows-nodes.md` — **Upgrading Windows nodes**
+    - `docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md` — **Certificate Management with kubeadm**
+    - `docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure.md` — **Reconfiguring a kubeadm cluster**
+    - `docs/tasks/administer-cluster/kubeadm/change-package-repository.md` — **Changing The Kubernetes Package Repository**
+  - `docs/tasks/administer-cluster/node-overprovisioning.md` — **Overprovision Node Capacity For A Cluster**
+  - **Migrating from dockershim** (`docs/tasks/administer-cluster/migrating-from-dockershim/_index.md`, 6 pages)
+    - `docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md` — **Changing the Container Runtime on a Node from Docker Engine to containerd**
+    - `docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md` — **Find Out What Container Runtime is Used on a Node**
+    - `docs/tasks/administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md` — **Troubleshooting CNI plugin-related errors**
+    - `docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md` — **Check whether dockershim removal affects you**
+    - `docs/tasks/administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md` — **Migrating telemetry and security agents from dockershim**
+  - `docs/tasks/administer-cluster/certificates.md` — **Generate Certificates Manually**
+  - **Manage Memory, CPU, and API Resources** (`docs/tasks/administer-cluster/manage-resources/_index.md`, 7 pages)
+    - `docs/tasks/administer-cluster/manage-resources/memory-default-namespace.md` — **Configure Default Memory Requests and Limits for a Namespace** — Define a default memory resource limit for a namespace, so that every new Pod in that namespace has a memory resource limit configured.
+    - `docs/tasks/administer-cluster/manage-resources/cpu-default-namespace.md` — **Configure Default CPU Requests and Limits for a Namespace** — Define a default CPU resource limits for a namespace, so that every new Pod in that namespace has a CPU resource limit configured.
+    - `docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md` — **Configure Minimum and Maximum Memory Constraints for a Namespace** — Define a range of valid memory resource limits for a namespace, so that every new Pod in that namespace falls within the range you configure.
+    - `docs/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md` — **Configure Minimum and Maximum CPU Constraints for a Namespace** — Define a range of valid CPU resource limits for a namespace, so that every new Pod in that namespace falls within the range you configure.
+    - `docs/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md` — **Configure Memory and CPU Quotas for a Namespace** — Define overall memory and CPU resource limits for a namespace.
+    - `docs/tasks/administer-cluster/manage-resources/quota-pod-namespace.md` — **Configure a Pod Quota for a Namespace** — Restrict how many Pods you can create within a namespace.
+  - **Install a Network Policy Provider** (`docs/tasks/administer-cluster/network-policy-provider/_index.md`, 5 pages)
+    - `docs/tasks/administer-cluster/network-policy-provider/antrea-network-policy.md` — **Use Antrea for NetworkPolicy**
+    - `docs/tasks/administer-cluster/network-policy-provider/calico-network-policy.md` — **Use Calico for NetworkPolicy**
+    - `docs/tasks/administer-cluster/network-policy-provider/cilium-network-policy.md` — **Use Cilium for NetworkPolicy**
+    - `docs/tasks/administer-cluster/network-policy-provider/kube-router-network-policy.md` — **Use Kube-router for NetworkPolicy**
+  - `docs/tasks/administer-cluster/cluster-shutdown-and-restart.md` — **Shutting Down and Restarting Clusters**
+  - `docs/tasks/administer-cluster/access-cluster-api.md` — **Access Clusters Using the Kubernetes API**
+  - `docs/tasks/administer-cluster/configure-feature-gates.md` — **Enable Or Disable Feature Gates**
+  - `docs/tasks/administer-cluster/extended-resource-node.md` — **Advertise Extended Resources for a Node**
+  - `docs/tasks/administer-cluster/dns-horizontal-autoscaling.md` — **Autoscale the DNS Service in a Cluster**
+  - `docs/tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md` — **Change the Access Mode of a PersistentVolume to ReadWriteOncePod**
+  - `docs/tasks/administer-cluster/change-default-storage-class.md` — **Change the default StorageClass**
+  - `docs/tasks/administer-cluster/switch-to-evented-pleg.md` — **Switching from Polling to CRI Event-based Updates to Container Status**
+  - `docs/tasks/administer-cluster/change-pv-reclaim-policy.md` — **Change the Reclaim Policy of a PersistentVolume**
+  - `docs/tasks/administer-cluster/running-cloud-controller.md` — **Cloud Controller Manager Administration**
+  - `docs/tasks/administer-cluster/kubelet-credential-provider.md` — **Configure a kubelet image credential provider**
+  - `docs/tasks/administer-cluster/quota-api-object.md` — **Configure Quotas for API Objects**
+  - `docs/tasks/administer-cluster/cpu-management-policies.md` — **Control CPU Management Policies on the Node**
+  - `docs/tasks/administer-cluster/memory-manager.md` — **Control Memory Management Policies on a Node**
+  - `docs/tasks/administer-cluster/topology-manager.md` — **Control Topology Management Policies on a node**
+  - `docs/tasks/administer-cluster/dns-custom-nameservers.md` — **Customizing DNS Service**
+  - `docs/tasks/administer-cluster/dns-debugging-resolution.md` — **Debugging DNS Resolution**
+  - `docs/tasks/administer-cluster/declare-network-policy.md` — **Declare Network Policy**
+  - `docs/tasks/administer-cluster/developing-cloud-controller-manager.md` — **Developing Cloud Controller Manager**
+  - `docs/tasks/administer-cluster/enable-disable-api.md` — **Enable Or Disable A Kubernetes API**
+  - `docs/tasks/administer-cluster/encrypt-data.md` — **Encrypting Confidential Data at Rest**
+  - `docs/tasks/administer-cluster/decrypt-data.md` — **Decrypt Confidential Data that is Already Encrypted at Rest**
+  - `docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods.md` — **Guaranteed Scheduling For Critical Add-On Pods**
+  - `docs/tasks/administer-cluster/ip-masq-agent.md` — **IP Masquerade Agent User Guide**
+  - `docs/tasks/administer-cluster/limit-storage-consumption.md` — **Limit Storage Consumption**
+  - `docs/tasks/administer-cluster/controller-manager-leader-migration.md` — **Migrate Replicated Control Plane To Use Cloud Controller Manager**
+  - `docs/tasks/administer-cluster/configure-upgrade-etcd.md` — **Operating etcd clusters for Kubernetes**
+  - `docs/tasks/administer-cluster/reserve-compute-resources.md` — **Reserve Compute Resources for System Daemons**
+  - `docs/tasks/administer-cluster/kubelet-in-userns.md` — **Running Kubernetes Node Components as a Non-root User**
+  - `docs/tasks/administer-cluster/safely-drain-node.md` — **Safely Drain a Node**
+  - `docs/tasks/administer-cluster/securing-a-cluster.md` — **Securing a Cluster**
+  - `docs/tasks/administer-cluster/hardening-dra.md` — **Harden Dynamic Resource Allocation in Your Cluster**
+  - `docs/tasks/administer-cluster/kubelet-config-file.md` — **Set Kubelet Parameters Via A Configuration File**
+  - `docs/tasks/administer-cluster/namespaces.md` — **Share a Cluster with Namespaces**
+  - `docs/tasks/administer-cluster/cluster-upgrade.md` — **Upgrade A Cluster**
+  - `docs/tasks/administer-cluster/use-cascading-deletion.md` — **Use Cascading Deletion in a Cluster**
+  - `docs/tasks/administer-cluster/kms-provider.md` — **Using a KMS provider for data encryption**
+  - `docs/tasks/administer-cluster/coredns.md` — **Using CoreDNS for Service Discovery**
+  - `docs/tasks/administer-cluster/nodelocaldns.md` — **Using NodeLocal DNSCache in Kubernetes Clusters**
+  - `docs/tasks/administer-cluster/sysctl-cluster.md` — **Using sysctls in a Kubernetes Cluster**
+  - `docs/tasks/administer-cluster/verify-signed-artifacts.md` — **Verify Signed Kubernetes Artifacts**
+- **Configure Pods and Containers** (`docs/tasks/configure-pod-container/_index.md`, 36 pages) — Perform common configuration tasks for Pods and containers.
+  - `docs/tasks/configure-pod-container/assign-memory-resource.md` — **Assign Memory Resources to Containers and Pods**
+  - `docs/tasks/configure-pod-container/assign-cpu-resource.md` — **Assign CPU Resources to Containers and Pods**
+  - **Assign Devices to Pods and Containers** (`docs/tasks/configure-pod-container/assign-resources/_index.md`, 4 pages) — Assign infrastructure resources to your Kubernetes workloads.
+    - `docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md` — **Set Up DRA in a Cluster**
+    - `docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md` — **Allocate Devices to Workloads with DRA**
+    - `docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md` — **Access DRA Device Metadata**
+  - `docs/tasks/configure-pod-container/assign-pod-level-resources.md` — **Assign Pod-level CPU and memory resources**
+  - `docs/tasks/configure-pod-container/configure-gmsa.md` — **Configure GMSA for Windows Pods and containers**
+  - `docs/tasks/configure-pod-container/resize-container-resources.md` — **Resize CPU and Memory Resources assigned to Containers**
+  - `docs/tasks/configure-pod-container/resize-pod-resources.md` — **Resize CPU and Memory Resources assigned to Pods**
+  - `docs/tasks/configure-pod-container/configure-runasusername.md` — **Configure RunAsUserName for Windows pods and containers**
+  - `docs/tasks/configure-pod-container/create-hostprocess-pod.md` — **Create a Windows HostProcess Pod**
+  - `docs/tasks/configure-pod-container/quality-service-pod.md` — **Configure Quality of Service for Pods**
+  - `docs/tasks/configure-pod-container/extended-resource.md` — **Assign Extended Resources to a Container**
+  - `docs/tasks/configure-pod-container/configure-volume-storage.md` — **Configure a Pod to Use a Volume for Storage**
+  - `docs/tasks/configure-pod-container/configure-projected-volume-storage.md` — **Configure a Pod to Use a Projected Volume for Storage**
+  - `docs/tasks/configure-pod-container/security-context.md` — **Configure a Security Context for a Pod or Container**
+  - `docs/tasks/configure-pod-container/configure-service-account.md` — **Configure Service Accounts for Pods**
+  - `docs/tasks/configure-pod-container/pull-image-private-registry.md` — **Pull an Image from a Private Registry**
+  - `docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md` — **Configure Liveness, Readiness and Startup Probes**
+  - `docs/tasks/configure-pod-container/assign-pods-nodes.md` — **Assign Pods to Nodes**
+  - `docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity.md` — **Assign Pods to Nodes using Node Affinity**
+  - `docs/tasks/configure-pod-container/configure-pod-initialization.md` — **Configure Pod Initialization**
+  - `docs/tasks/configure-pod-container/attach-handler-lifecycle-event.md` — **Attach Handlers to Container Lifecycle Events**
+  - `docs/tasks/configure-pod-container/configure-pod-configmap.md` — **Configure a Pod to Use a ConfigMap**
+  - `docs/tasks/configure-pod-container/share-process-namespace.md` — **Share Process Namespace between Containers in a Pod**
+  - `docs/tasks/configure-pod-container/user-namespaces.md` — **Use a User Namespace With a Pod**
+  - `docs/tasks/configure-pod-container/image-volumes.md` — **Use an Image Volume With a Pod**
+  - `docs/tasks/configure-pod-container/configure-emptydir-volume-mode.md` — **Set Permissions on an emptyDir Volume**
+  - `docs/tasks/configure-pod-container/configure-bind-mount-options.md` — **Set Bind Mount Options on Volume Mounts**
+  - `docs/tasks/configure-pod-container/static-pod.md` — **Create static Pods**
+  - `docs/tasks/configure-pod-container/translate-compose-kubernetes.md` — **Translate a Docker Compose File to Kubernetes Resources**
+  - `docs/tasks/configure-pod-container/enforce-standards-admission-controller.md` — **Enforce Pod Security Standards by Configuring the Built-in Admission Controller**
+  - `docs/tasks/configure-pod-container/enforce-standards-namespace-labels.md` — **Enforce Pod Security Standards with Namespace Labels**
+  - `docs/tasks/configure-pod-container/migrate-from-psp.md` — **Migrate from PodSecurityPolicy to the Built-In PodSecurity Admission Controller**
+- **Monitoring, Logging, and Debugging** (`docs/tasks/debug/_index.md`, 22 pages) — Set up monitoring and logging to troubleshoot a cluster, or debug a containerized application.
+  - **Logging in Kubernetes** (`docs/tasks/debug/logging/_index.md`, 1 pages) — Logging architecture and system logs.
+  - **Monitoring in Kubernetes** (`docs/tasks/debug/monitoring/_index.md`, 1 pages) — Monitoring kubernetes system components.
+  - **Troubleshooting Applications** (`docs/tasks/debug/debug-application/_index.md`, 8 pages) — Debugging common containerized application issues.
+    - `docs/tasks/debug/debug-application/debug-pods.md` — **Debug Pods**
+    - `docs/tasks/debug/debug-application/debug-service.md` — **Debug Services**
+    - `docs/tasks/debug/debug-application/debug-statefulset.md` — **Debug a StatefulSet**
+    - `docs/tasks/debug/debug-application/determine-reason-pod-failure.md` — **Determine the Reason for Pod Failure**
+    - `docs/tasks/debug/debug-application/debug-init-containers.md` — **Debug Init Containers**
+    - `docs/tasks/debug/debug-application/debug-running-pod.md` — **Debug Running Pods**
+    - `docs/tasks/debug/debug-application/get-shell-running-container.md` — **Get a Shell to a Running Container**
+  - **Troubleshooting Clusters** (`docs/tasks/debug/debug-cluster/_index.md`, 11 pages) — Debugging common cluster issues.
+    - `docs/tasks/debug/debug-cluster/troubleshoot-kubectl.md` — **Troubleshooting kubectl**
+    - `docs/tasks/debug/debug-cluster/resource-metrics-pipeline.md` — **Resource metrics pipeline**
+    - `docs/tasks/debug/debug-cluster/resource-usage-monitoring.md` — **Tools for Monitoring Resources**
+    - `docs/tasks/debug/debug-cluster/monitor-node-health.md` — **Monitor Node Health**
+    - `docs/tasks/debug/debug-cluster/crictl.md` — **Debugging Kubernetes nodes with crictl**
+    - `docs/tasks/debug/debug-cluster/topology.md` — **Troubleshooting Topology Management**
+    - `docs/tasks/debug/debug-cluster/audit.md` — **Auditing**
+    - `docs/tasks/debug/debug-cluster/kubectl-node-debug.md` — **Debugging Kubernetes Nodes With Kubectl**
+    - `docs/tasks/debug/debug-cluster/local-debugging.md` — **Developing and debugging services locally using telepresence**
+    - `docs/tasks/debug/debug-cluster/windows.md` — **Windows debugging tips**
+- **Manage Kubernetes Objects** (`docs/tasks/manage-kubernetes-objects/_index.md`, 7 pages) — Declarative and imperative paradigms for interacting with the Kubernetes API.
+  - `docs/tasks/manage-kubernetes-objects/declarative-config.md` — **Declarative Management of Kubernetes Objects Using Configuration Files**
+  - `docs/tasks/manage-kubernetes-objects/kustomization.md` — **Declarative Management of Kubernetes Objects Using Kustomize**
+  - `docs/tasks/manage-kubernetes-objects/imperative-command.md` — **Managing Kubernetes Objects Using Imperative Commands**
+  - `docs/tasks/manage-kubernetes-objects/imperative-config.md` — **Imperative Management of Kubernetes Objects Using Configuration Files**
+  - `docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md` — **Update API Objects in Place Using kubectl patch** — Use kubectl patch to update Kubernetes API objects in place. Do a strategic merge patch or a JSON merge patch.
+  - `docs/tasks/manage-kubernetes-objects/storage-version-migration.md` — **Migrate Kubernetes Objects Using Storage Version Migration**
+- **Managing Secrets** (`docs/tasks/configmap-secret/_index.md`, 4 pages) — Managing confidential settings data using Secrets.
+  - `docs/tasks/configmap-secret/managing-secret-using-kubectl.md` — **Managing Secrets using kubectl** — Creating Secret objects using kubectl command line.
+  - `docs/tasks/configmap-secret/managing-secret-using-config-file.md` — **Managing Secrets using Configuration File** — Creating Secret objects using resource configuration file.
+  - `docs/tasks/configmap-secret/managing-secret-using-kustomize.md` — **Managing Secrets using Kustomize** — Creating Secret objects using kustomization.yaml file.
+- **Inject Data Into Applications** (`docs/tasks/inject-data-application/_index.md`, 8 pages) — Specify configuration and other data for the Pods that run your workload.
+  - `docs/tasks/inject-data-application/define-command-argument-container.md` — **Define a Command and Arguments for a Container**
+  - `docs/tasks/inject-data-application/define-interdependent-environment-variables.md` — **Define Dependent Environment Variables**
+  - `docs/tasks/inject-data-application/define-environment-variable-container.md` — **Define Environment Variables for a Container**
+  - `docs/tasks/inject-data-application/define-environment-variable-via-file.md` — **Define Environment Variable Values Using An Init Container**
+  - `docs/tasks/inject-data-application/environment-variable-expose-pod-information.md` — **Expose Pod Information to Containers Through Environment Variables**
+  - `docs/tasks/inject-data-application/downward-api-volume-expose-pod-information.md` — **Expose Pod Information to Containers Through Files**
+  - `docs/tasks/inject-data-application/distribute-credentials-secure.md` — **Distribute Credentials Securely Using Secrets**
+- **Run Applications** (`docs/tasks/run-application/_index.md`, 12 pages) — Run and manage both stateless and stateful applications.
+  - `docs/tasks/run-application/run-stateless-application-deployment.md` — **Run a Stateless Application Using a Deployment**
+  - `docs/tasks/run-application/scale-deployment.md` — **Horizontal Manual Scaling for a Deployment**
+  - `docs/tasks/run-application/update-deployment-rolling.md` — **Update a Deployment Without Downtime**
+  - `docs/tasks/run-application/run-single-instance-stateful-application.md` — **Run a Single-Instance Stateful Application**
+  - `docs/tasks/run-application/run-replicated-stateful-application.md` — **Run a Replicated Stateful Application**
+  - `docs/tasks/run-application/scale-stateful-set.md` — **Scale a StatefulSet**
+  - `docs/tasks/run-application/delete-stateful-set.md` — **Delete a StatefulSet**
+  - `docs/tasks/run-application/force-delete-stateful-set-pod.md` — **Force Delete StatefulSet Pods**
+  - `docs/tasks/run-application/horizontal-pod-autoscale-walkthrough.md` — **HorizontalPodAutoscaler Walkthrough**
+  - `docs/tasks/run-application/configure-pdb.md` — **Specifying a Disruption Budget for your Application**
+  - `docs/tasks/run-application/access-api-from-pod.md` — **Accessing the Kubernetes API from a Pod**
+- **Run Jobs** (`docs/tasks/job/_index.md`, 8 pages) — Run Jobs using parallel processing.
+  - `docs/tasks/job/automated-tasks-with-cron-jobs.md` — **Running Automated Tasks with a CronJob**
+  - `docs/tasks/job/coarse-parallel-processing-work-queue.md` — **Coarse Parallel Processing Using a Work Queue**
+  - `docs/tasks/job/fine-parallel-processing-work-queue.md` — **Fine Parallel Processing Using a Work Queue**
+  - `docs/tasks/job/indexed-parallel-processing-static.md` — **Indexed Job for Parallel Processing with Static Work Assignment**
+  - `docs/tasks/job/job-with-pod-to-pod-communication.md` — **Job with Pod-to-Pod Communication**
+  - `docs/tasks/job/parallel-processing-expansion.md` — **Parallel Processing using Expansions**
+  - `docs/tasks/job/pod-failure-policy.md` — **Handling retriable and non-retriable pod failures with Pod failure policy**
+- **Access Applications in a Cluster** (`docs/tasks/access-application-cluster/_index.md`, 13 pages) — Configure load balancing, port forwarding, or setup firewall or DNS configurations to access applications in a cluster.
+  - `docs/tasks/access-application-cluster/web-ui-dashboard.md` — **Deploy and Access the Kubernetes Dashboard** — Deploy the web UI (Kubernetes Dashboard) and access it.
+  - `docs/tasks/access-application-cluster/access-cluster.md` — **Accessing Clusters**
+  - `docs/tasks/access-application-cluster/configure-access-single-cluster.md` — **Configure Access to a Single Cluster** — Set up a kubeconfig file to access a single existing Kubernetes cluster with kubectl.
+  - `docs/tasks/access-application-cluster/configure-access-multiple-clusters.md` — **Configure Access to Multiple Clusters**
+  - `docs/tasks/access-application-cluster/port-forward-access-application-cluster.md` — **Use Port Forwarding to Access Applications in a Cluster**
+  - `docs/tasks/access-application-cluster/service-access-application-cluster.md` — **Use a Service to Access an Application in a Cluster**
+  - `docs/tasks/access-application-cluster/connecting-frontend-backend.md` — **Connect a Frontend to a Backend Using Services**
+  - `docs/tasks/access-application-cluster/create-external-load-balancer.md` — **Create an External Load Balancer**
+  - `docs/tasks/access-application-cluster/list-all-running-container-images.md` — **List All Container Images Running in a Cluster**
+  - `docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume.md` — **Communicate Between Containers in the Same Pod Using a Shared Volume**
+  - `docs/tasks/access-application-cluster/configure-dns-cluster.md` — **Configure DNS for a Cluster**
+  - `docs/tasks/access-application-cluster/access-cluster-services.md` — **Access Services Running on Clusters**
+- **Extend Kubernetes** (`docs/tasks/extend-kubernetes/_index.md`, 10 pages) — Understand advanced ways to adapt your Kubernetes cluster to the needs of your work environment.
+  - `docs/tasks/extend-kubernetes/configure-aggregation-layer.md` — **Configure the Aggregation Layer**
+  - **Use Custom Resources** (`docs/tasks/extend-kubernetes/custom-resources/_index.md`, 3 pages)
+    - `docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md` — **Extend the Kubernetes API with CustomResourceDefinitions**
+    - `docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md` — **Versions in CustomResourceDefinitions**
+  - `docs/tasks/extend-kubernetes/setup-extension-api-server.md` — **Set up an Extension API Server**
+  - `docs/tasks/extend-kubernetes/configure-multiple-schedulers.md` — **Configure Multiple Schedulers**
+  - `docs/tasks/extend-kubernetes/http-proxy-access-api.md` — **Use an HTTP Proxy to Access the Kubernetes API**
+  - `docs/tasks/extend-kubernetes/socks5-proxy-access-api.md` — **Use a SOCKS5 Proxy to Access the Kubernetes API**
+  - `docs/tasks/extend-kubernetes/setup-konnectivity.md` — **Set up Konnectivity service**
+- **TLS** (`docs/tasks/tls/_index.md`, 5 pages) — Understand how to protect traffic within your cluster using Transport Layer Security (TLS).
+  - `docs/tasks/tls/certificate-issue-client-csr.md` — **Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest**
+  - `docs/tasks/tls/certificate-rotation.md` — **Configure Certificate Rotation for the Kubelet**
+  - `docs/tasks/tls/managing-tls-in-a-cluster.md` — **Manage TLS Certificates in a Cluster**
+  - `docs/tasks/tls/manual-rotation-of-ca-certificates.md` — **Manual Rotation of CA Certificates**
+- **Manage Cluster Daemons** (`docs/tasks/manage-daemon/_index.md`, 5 pages) — Perform common tasks for managing a DaemonSet, such as performing a rolling update.
+  - `docs/tasks/manage-daemon/create-daemon-set.md` — **Building a Basic DaemonSet**
+  - `docs/tasks/manage-daemon/update-daemon-set.md` — **Perform a Rolling Update on a DaemonSet**
+  - `docs/tasks/manage-daemon/rollback-daemon-set.md` — **Perform a Rollback on a DaemonSet**
+  - `docs/tasks/manage-daemon/pods-some-nodes.md` — **Running Pods on Only Some Nodes**
+- **Networking** (`docs/tasks/network/_index.md`, 5 pages) — Learn how to configure networking for your cluster.
+  - `docs/tasks/network/customize-hosts-file-for-pods.md` — **Adding entries to Pod /etc/hosts with HostAliases**
+  - `docs/tasks/network/extend-service-ip-ranges.md` — **Extend Service IP Ranges**
+  - `docs/tasks/network/reconfigure-default-service-ip-ranges.md` — **Kubernetes Default ServiceCIDR Reconfiguration**
+  - `docs/tasks/network/validate-dual-stack.md` — **Validate IPv4/IPv6 dual-stack**
+- **extend-kubectl/** (1 pages)
+  - `docs/tasks/extend-kubectl/kubectl-plugins.md` — **Extend kubectl with plugins** — Extend kubectl by creating and installing kubectl plugins.
+- **manage-gpus/** (1 pages)
+  - `docs/tasks/manage-gpus/scheduling-gpus.md` — **Schedule GPUs** — Configure and schedule GPUs for use as a resource by nodes in a cluster.
+- **manage-hugepages/** (1 pages)
+  - `docs/tasks/manage-hugepages/scheduling-hugepages.md` — **Manage HugePages** — Configure and manage huge pages as a schedulable resource in a cluster.

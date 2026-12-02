@@ -1,0 +1,8 @@
+# PersistentVolumeClaimUnusedSinceTime
+
+> Source: [https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/PersistentVolumeClaimUnusedSinceTime/](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/PersistentVolumeClaimUnusedSinceTime/) · Kubernetes v1.37 official docs (kubernetes/website) · type: feature_gate
+
+When enabled, the PVC protection controller adds an `Unused` condition to
+PersistentVolumeClaims that tracks whether the PVC is currently referenced by
+any non-terminal Pod. The condition's `lastTransitionTime` records when the PVC
+last transitioned between being in use and being unused.

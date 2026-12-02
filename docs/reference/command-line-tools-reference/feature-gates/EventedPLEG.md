@@ -1,0 +1,12 @@
+# EventedPLEG
+
+> Source: [https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/EventedPLEG/](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/EventedPLEG/) · Kubernetes v1.37 official docs (kubernetes/website) · type: feature_gate
+
+Enable support for the kubelet to receive container life cycle events from the
+container runtime via
+an extension to CRI.
+(PLEG is an abbreviation for “Pod lifecycle event generator”).
+For this feature to be useful, you also need to enable support for container lifecycle events
+in each container runtime running in your cluster. If the container runtime does not announce
+support for container lifecycle events then the kubelet automatically switches to the legacy
+generic PLEG mechanism, even if you have this feature gate enabled.

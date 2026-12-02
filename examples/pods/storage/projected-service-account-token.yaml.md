@@ -1,0 +1,28 @@
+# pods/storage/projected-service-account-token.yaml
+
+> Source: [https://kubernetes.io/examples/pods/storage/projected-service-account-token.yaml](https://kubernetes.io/examples/pods/storage/projected-service-account-token.yaml) · example file from the Kubernetes docs (content/en/examples)
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sa-token-test
+spec:
+  containers:
+  - name: container-test
+    image: busybox:1.28
+    command: ["sleep", "3600"]
+    volumeMounts:
+    - name: token-vol
+      mountPath: "/service-account"
+      readOnly: true
+  serviceAccountName: default
+  volumes:
+  - name: token-vol
+    projected:
+      sources:
+      - serviceAccountToken:
+          audience: api
+          expirationSeconds: 3600
+          path: token
+```

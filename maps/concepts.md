@@ -1,0 +1,199 @@
+# Carte détaillée : Concepts
+
+> Généré depuis kubernetes/website (0458d99, 2026-12-01) · Kubernetes v1.37. Ne pas modifier à la main.
+
+Comprendre : ce que sont les objets et mécanismes, et pourquoi ils existent.
+
+Chaque ligne : chemin de la page dans la base — titre — description officielle.
+
+- `docs/concepts/_index.md` — **Concepts** (page d'accueil de la section)
+- **Overview** (`docs/concepts/overview/_index.md`, 15 pages) — Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration…
+  - `docs/concepts/overview/components.md` — **Kubernetes Components** — An overview of the key components that make up a Kubernetes cluster.
+  - **Objects In Kubernetes** (`docs/concepts/overview/working-with-objects/_index.md`, 11 pages) — Kubernetes objects are persistent entities in the Kubernetes system. Kubernetes uses these entities to represent the state of your cluster. Learn about the…
+    - `docs/concepts/overview/working-with-objects/object-management.md` — **Kubernetes Object Management**
+    - `docs/concepts/overview/working-with-objects/names.md` — **Object Names and IDs**
+    - `docs/concepts/overview/working-with-objects/labels.md` — **Labels and Selectors**
+    - `docs/concepts/overview/working-with-objects/namespaces.md` — **Namespaces**
+    - `docs/concepts/overview/working-with-objects/annotations.md` — **Annotations**
+    - `docs/concepts/overview/working-with-objects/field-selectors.md` — **Field Selectors**
+    - `docs/concepts/overview/working-with-objects/finalizers.md` — **Finalizers**
+    - `docs/concepts/overview/working-with-objects/owners-dependents.md` — **Owners and Dependents**
+    - `docs/concepts/overview/working-with-objects/common-labels.md` — **Recommended Labels**
+    - `docs/concepts/overview/working-with-objects/storage-version.md` — **Storage Versions**
+  - `docs/concepts/overview/kubernetes-api.md` — **The Kubernetes API** — The Kubernetes API lets you query and manipulate the state of objects in Kubernetes. The core of Kubernetes' control plane is the API server and the HTTP API…
+  - `docs/concepts/overview/kubectl.md` — **The kubectl command-line tool** — kubectl is the primary command-line tool for communicating with a Kubernetes cluster. This page provides an overview of kubectl and its role in the Kubernetes…
+- **Cluster Architecture** (`docs/concepts/architecture/_index.md`, 10 pages) — The architectural concepts behind Kubernetes.
+  - `docs/concepts/architecture/nodes.md` — **Nodes**
+  - `docs/concepts/architecture/control-plane-node-communication.md` — **Communication between Nodes and the Control Plane**
+  - `docs/concepts/architecture/controller.md` — **Controllers**
+  - `docs/concepts/architecture/leases.md` — **Leases**
+  - `docs/concepts/architecture/cloud-controller.md` — **Cloud Controller Manager**
+  - `docs/concepts/architecture/cgroups.md` — **About cgroup v2**
+  - `docs/concepts/architecture/self-healing.md` — **Kubernetes Self-Healing**
+  - `docs/concepts/architecture/garbage-collection.md` — **Garbage Collection**
+  - `docs/concepts/architecture/mixed-version-proxy.md` — **Mixed Version Proxy**
+- **Containers** (`docs/concepts/containers/_index.md`, 6 pages) — Technology for packaging an application along with its runtime dependencies.
+  - `docs/concepts/containers/images.md` — **Images**
+  - `docs/concepts/containers/container-environment.md` — **Container Environment**
+  - `docs/concepts/containers/runtime-class.md` — **Runtime Class**
+  - `docs/concepts/containers/container-lifecycle-hooks.md` — **Container Lifecycle Hooks**
+  - `docs/concepts/containers/cri.md` — **Container Runtime Interface (CRI)**
+- **Workloads** (`docs/concepts/workloads/_index.md`, 39 pages) — Understand Pods, the smallest deployable compute object in Kubernetes, and the higher-level abstractions that help you to run them.
+  - **Pods** (`docs/concepts/workloads/pods/_index.md`, 16 pages)
+    - `docs/concepts/workloads/pods/pod-lifecycle.md` — **Pod Lifecycle**
+    - `docs/concepts/workloads/pods/pod-condition.md` — **Pod Conditions**
+    - `docs/concepts/workloads/pods/init-containers.md` — **Init Containers**
+    - `docs/concepts/workloads/pods/pod-termination.md` — **Termination of Pods**
+    - `docs/concepts/workloads/pods/sidecar-containers.md` — **Sidecar Containers**
+    - `docs/concepts/workloads/pods/ephemeral-containers.md` — **Ephemeral Containers**
+    - `docs/concepts/workloads/pods/probes.md` — **Liveness, Readiness, and Startup Probes**
+    - `docs/concepts/workloads/pods/disruptions.md` — **Disruptions**
+    - `docs/concepts/workloads/pods/pod-hostname.md` — **Pod Hostname**
+    - `docs/concepts/workloads/pods/pod-qos.md` — **Pod Quality of Service Classes**
+    - `docs/concepts/workloads/pods/scheduling-group.md` — **Scheduling Group**
+    - `docs/concepts/workloads/pods/static-pods.md` — **Static Pods**
+    - `docs/concepts/workloads/pods/user-namespaces.md` — **User Namespaces**
+    - `docs/concepts/workloads/pods/downward-api.md` — **Downward API** — There are two ways to expose Pod and container fields to a running container: environment variables, and as files that are populated by a special volume type.…
+    - `docs/concepts/workloads/pods/advanced-pod-config.md` — **Advanced Pod Configuration**
+  - **Workload Management** (`docs/concepts/workloads/controllers/_index.md`, 9 pages)
+    - `docs/concepts/workloads/controllers/deployment.md` — **Deployments** — A Deployment manages a set of Pods to run an application workload, usually one that doesn't maintain state.
+    - `docs/concepts/workloads/controllers/replicaset.md` — **ReplicaSet** — A ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time. Usually, you define a Deployment and let that Deployment manage…
+    - `docs/concepts/workloads/controllers/statefulset.md` — **StatefulSets** — A StatefulSet runs a group of Pods, and maintains a sticky identity for each of those Pods. This is useful for managing applications that need persistent…
+    - `docs/concepts/workloads/controllers/daemonset.md` — **DaemonSet** — A DaemonSet defines Pods that provide node-local facilities. These might be fundamental to the operation of your cluster, such as a networking helper tool, or…
+    - `docs/concepts/workloads/controllers/job.md` — **Jobs** — Jobs represent one-off tasks that run to completion and then stop.
+    - `docs/concepts/workloads/controllers/ttlafterfinished.md` — **Automatic Cleanup for Finished Jobs** — A time-to-live mechanism to clean up old Jobs that have finished execution.
+    - `docs/concepts/workloads/controllers/cron-jobs.md` — **CronJob** — A CronJob starts one-time Jobs on a repeating schedule.
+    - `docs/concepts/workloads/controllers/replicationcontroller.md` — **ReplicationController** — Legacy API for managing workloads that can scale horizontally. Superseded by the Deployment and ReplicaSet APIs.
+  - `docs/concepts/workloads/management.md` — **Managing Workloads**
+  - `docs/concepts/workloads/autoscaling.md` — **Autoscaling Workloads** — With autoscaling, you can automatically update your workloads in one way or another. This allows your cluster to react to changes in resource demand more…
+  - **Workload API** (`docs/concepts/workloads/workload-api/_index.md`, 5 pages)
+    - `docs/concepts/workloads/workload-api/disruption-and-priority.md` — **Pod Group Disruption and Priority**
+    - `docs/concepts/workloads/workload-api/policies.md` — **PodGroup Scheduling Policies**
+    - `docs/concepts/workloads/workload-api/topology-aware-scheduling.md` — **Topology-Aware Workload Scheduling**
+    - `docs/concepts/workloads/workload-api/workloadbuilder.md` — **Scheduling Building Block APIs and the workloadbuilder Library** — Reusable scheduling API primitives that in-tree and out-of-tree workload controllers embed in their own APIs, and the shared workloadbuilder library that…
+  - **PodGroup API** (`docs/concepts/workloads/podgroup-api/_index.md`, 2 pages)
+    - `docs/concepts/workloads/podgroup-api/lifecycle.md` — **PodGroup Lifecycle**
+  - **CompositePodGroup API** (`docs/concepts/workloads/compositepodgroup-api/_index.md`, 2 pages)
+    - `docs/concepts/workloads/compositepodgroup-api/lifecycle.md` — **CompositePodGroup Lifecycle**
+  - **autoscaling/** (2 pages)
+    - `docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md` — **Horizontal Pod Autoscaling**
+    - `docs/concepts/workloads/autoscaling/vertical-pod-autoscale.md` — **Vertical Pod Autoscaling**
+- **Services, Load Balancing, and Networking** (`docs/concepts/services-networking/_index.md`, 13 pages) — Concepts and resources behind networking in Kubernetes.
+  - `docs/concepts/services-networking/service.md` — **Service** — Expose an application running in your cluster behind a single outward-facing endpoint, even when the workload is split across multiple backends.
+  - `docs/concepts/services-networking/ingress.md` — **Ingress** — Make your HTTP (or HTTPS) network service available using a protocol-aware configuration mechanism, that understands web concepts like URIs, hostnames, paths,…
+  - `docs/concepts/services-networking/ingress-controllers.md` — **Ingress Controllers** — In order for an [Ingress](/docs/concepts/services-networking/ingress/) to work in your cluster, there must be an _ingress controller_ running. You need to…
+  - `docs/concepts/services-networking/gateway.md` — **Gateway API** — Gateway API is a family of API kinds that provide dynamic infrastructure provisioning and advanced traffic routing.
+  - `docs/concepts/services-networking/endpoint-slices.md` — **EndpointSlices** — The EndpointSlice API is the mechanism that Kubernetes uses to let your Service scale to handle large numbers of backends, and allows the cluster to update…
+  - `docs/concepts/services-networking/network-policies.md` — **Network Policies** — If you want to control traffic flow at the IP address or port level (OSI layer 3 or 4), NetworkPolicies allow you to specify rules for traffic flow within…
+  - `docs/concepts/services-networking/dns-pod-service.md` — **DNS for Services and Pods** — Your workload can discover Services within your cluster using DNS; this page explains how that works.
+  - `docs/concepts/services-networking/dual-stack.md` — **IPv4/IPv6 dual-stack** — Kubernetes lets you configure single-stack IPv4 networking, single-stack IPv6 networking, or dual stack networking with both network families active. This…
+  - `docs/concepts/services-networking/topology-aware-routing.md` — **Topology Aware Routing** — _Topology Aware Routing_ provides a mechanism to help keep network traffic within the zone where it originated. Preferring same-zone traffic between Pods in…
+  - `docs/concepts/services-networking/windows-networking.md` — **Networking on Windows**
+  - `docs/concepts/services-networking/cluster-ip-allocation.md` — **Service ClusterIP allocation**
+  - `docs/concepts/services-networking/service-traffic-policy.md` — **Service Internal Traffic Policy** — If two Pods in your cluster want to communicate, and both Pods are actually running on the same node, use _Service Internal Traffic Policy_ to keep network…
+- **Storage** (`docs/concepts/storage/_index.md`, 17 pages) — Ways to provide both long-term and temporary storage to Pods in your cluster.
+  - `docs/concepts/storage/volumes.md` — **Volumes**
+  - `docs/concepts/storage/persistent-volumes.md` — **Persistent Volumes**
+  - `docs/concepts/storage/projected-volumes.md` — **Projected Volumes**
+  - `docs/concepts/storage/ephemeral-volumes.md` — **Ephemeral Volumes**
+  - `docs/concepts/storage/storage-classes.md` — **Storage Classes**
+  - `docs/concepts/storage/volume-attributes-classes.md` — **Volume Attributes Classes**
+  - `docs/concepts/storage/dynamic-provisioning.md` — **Dynamic Volume Provisioning**
+  - `docs/concepts/storage/volume-snapshots.md` — **Volume Snapshots**
+  - `docs/concepts/storage/volume-snapshot-classes.md` — **Volume Snapshot Classes**
+  - `docs/concepts/storage/volume-pvc-datasource.md` — **CSI Volume Cloning**
+  - `docs/concepts/storage/volume-populators-and-data-sources.md` — **Volume Populators and Data Sources**
+  - `docs/concepts/storage/storage-capacity.md` — **Storage Capacity**
+  - `docs/concepts/storage/storage-limits.md` — **Node-specific Volume Limits**
+  - `docs/concepts/storage/ephemeral-storage.md` — **Local ephemeral storage**
+  - `docs/concepts/storage/volume-health-monitoring.md` — **Volume Health Monitoring**
+  - `docs/concepts/storage/windows-storage.md` — **Windows Storage**
+- **Configuration** (`docs/concepts/configuration/_index.md`, 6 pages) — Configuration mechanisms within Kubernetes.
+  - `docs/concepts/configuration/configmap.md` — **ConfigMaps**
+  - `docs/concepts/configuration/secret.md` — **Secrets**
+  - `docs/concepts/configuration/manage-resources-containers.md` — **Resource Management for Pods and Containers**
+  - `docs/concepts/configuration/organize-cluster-access-kubeconfig.md` — **Organizing Cluster Access Using kubeconfig Files**
+  - `docs/concepts/configuration/windows-resource-management.md` — **Resource Management for Windows nodes**
+- **Security** (`docs/concepts/security/_index.md`, 19 pages) — Concepts for keeping your cloud-native workload secure.
+  - `docs/concepts/security/cloud-native-security.md` — **Cloud Native Security and Kubernetes** — Concepts for keeping your cloud native workload secure.
+  - `docs/concepts/security/pod-security-standards.md` — **Pod Security Standards** — A detailed look at the different policy levels defined in the Pod Security Standards.
+  - `docs/concepts/security/pod-security-admission.md` — **Pod Security Admission** — An overview of the Pod Security Admission Controller, which can enforce the Pod Security Standards.
+  - `docs/concepts/security/service-accounts.md` — **Service Accounts** — Learn about ServiceAccount objects in Kubernetes.
+  - `docs/concepts/security/pod-security-policy.md` — **Pod Security Policies**
+  - `docs/concepts/security/linux-security.md` — **Security For Linux Nodes**
+  - `docs/concepts/security/windows-security.md` — **Security For Windows Nodes**
+  - `docs/concepts/security/controlling-access.md` — **Controlling Access to the Kubernetes API**
+  - `docs/concepts/security/rbac-good-practices.md` — **Role Based Access Control Good Practices** — Principles and practices for good RBAC design for cluster operators.
+  - `docs/concepts/security/secrets-good-practices.md` — **Good practices for Kubernetes Secrets** — Principles and practices for good Secret management for cluster administrators and application developers.
+  - `docs/concepts/security/multi-tenancy.md` — **Multi-tenancy**
+  - `docs/concepts/security/api-server-bypass-risks.md` — **Kubernetes API Server Bypass Risks** — Security architecture information relating to the API server and other components
+  - `docs/concepts/security/linux-kernel-security-constraints.md` — **Linux kernel security constraints for Pods and containers** — Overview of Linux kernel security modules and constraints that you can use to harden your Pods and containers.
+  - `docs/concepts/security/security-checklist.md` — **Security Checklist** — Baseline checklist for ensuring security in Kubernetes clusters.
+  - `docs/concepts/security/application-security-checklist.md` — **Application Security Checklist** — Baseline guidelines around ensuring application security on Kubernetes, aimed at application developers
+  - **hardening-guide/** (3 pages)
+    - `docs/concepts/security/hardening-guide/authentication-mechanisms.md` — **Hardening Guide - Authentication Mechanisms** — Information on authentication options in Kubernetes and their security properties.
+    - `docs/concepts/security/hardening-guide/dynamic-resource-allocation.md` — **Hardening Guide - Dynamic Resource Allocation** — Information about hardening Dynamic Resource Allocation (DRA) authorization and access patterns.
+    - `docs/concepts/security/hardening-guide/scheduler.md` — **Hardening Guide - Scheduler Configuration** — Information about how to make the Kubernetes scheduler more secure.
+- **Policies** (`docs/concepts/policy/_index.md`, 4 pages) — Manage security and best-practices with policies.
+  - `docs/concepts/policy/limit-range.md` — **Limit Ranges**
+  - `docs/concepts/policy/resource-quotas.md` — **Resource Quotas**
+  - `docs/concepts/policy/pid-limiting.md` — **Process ID Limits And Reservations**
+- **Scheduling, Preemption and Eviction** (`docs/concepts/scheduling-eviction/_index.md`, 19 pages)
+  - `docs/concepts/scheduling-eviction/kube-scheduler.md` — **Kubernetes Scheduler**
+  - `docs/concepts/scheduling-eviction/running-multiple-schedulers.md` — **Running multiple schedulers**
+  - `docs/concepts/scheduling-eviction/assign-pod-node.md` — **Assigning Pods to Nodes**
+  - `docs/concepts/scheduling-eviction/pod-overhead.md` — **Pod Overhead**
+  - `docs/concepts/scheduling-eviction/pod-scheduling-readiness.md` — **Pod Scheduling Readiness**
+  - `docs/concepts/scheduling-eviction/topology-spread-constraints.md` — **Pod Topology Spread Constraints**
+  - `docs/concepts/scheduling-eviction/taint-and-toleration.md` — **Taints and Tolerations**
+  - `docs/concepts/scheduling-eviction/scheduling-framework.md` — **Scheduling Framework**
+  - `docs/concepts/scheduling-eviction/gang-scheduling.md` — **Gang Scheduling**
+  - `docs/concepts/scheduling-eviction/scheduler-perf-tuning.md` — **Scheduler Performance Tuning**
+  - `docs/concepts/scheduling-eviction/podgroup-scheduling.md` — **PodGroup Scheduling**
+  - `docs/concepts/scheduling-eviction/resource-bin-packing.md` — **Resource Bin Packing**
+  - `docs/concepts/scheduling-eviction/workload-aware-preemption.md` — **Workload-Aware Preemption**
+  - `docs/concepts/scheduling-eviction/topology-aware-scheduling.md` — **Topology-Aware Workload Scheduling**
+  - `docs/concepts/scheduling-eviction/pod-priority-preemption.md` — **Pod Priority and Preemption**
+  - `docs/concepts/scheduling-eviction/node-pressure-eviction.md` — **Node-pressure Eviction**
+  - `docs/concepts/scheduling-eviction/api-eviction.md` — **API-initiated Eviction**
+  - `docs/concepts/scheduling-eviction/node-declared-features.md` — **Node Declared Features**
+- **Resource Management** (`docs/concepts/resource-management/_index.md`, 10 pages) — How Kubernetes represents, requests, allocates, and constrains the resources that workloads consume.
+  - `docs/concepts/resource-management/effective-pod-requests-limits.md` — **Effective Pod requests and limits**
+  - `docs/concepts/resource-management/resource-managers.md` — **Resource managers**
+  - **Dynamic Resource Allocation** (`docs/concepts/resource-management/dynamic-resource-allocation/_index.md`, 6 pages)
+    - `docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md` — **DRA API Objects**
+    - `docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md` — **How DRA Works**
+    - `docs/concepts/resource-management/dynamic-resource-allocation/dra-observability.md` — **Observability of Dynamic Resources**
+    - `docs/concepts/resource-management/dynamic-resource-allocation/dra-features.md` — **DRA Features**
+    - `docs/concepts/resource-management/dynamic-resource-allocation/device-taints.md` — **Device Taints and Tolerations**
+  - `docs/concepts/resource-management/pod-level-resource-managers.md` — **Pod-level resource managers**
+- **Cluster Administration** (`docs/concepts/cluster-administration/_index.md`, 19 pages) — Lower-level detail relevant to creating or administering a Kubernetes cluster.
+  - `docs/concepts/cluster-administration/node-shutdown.md` — **Node Shutdowns**
+  - `docs/concepts/cluster-administration/swap-memory-management.md` — **Swap memory management**
+  - `docs/concepts/cluster-administration/node-autoscaling.md` — **Node Autoscaling** — Automatically provision and consolidate the Nodes in your cluster to adapt to demand and optimize cost.
+  - `docs/concepts/cluster-administration/certificates.md` — **Certificates**
+  - `docs/concepts/cluster-administration/networking.md` — **Cluster Networking**
+  - `docs/concepts/cluster-administration/observability.md` — **Observability** — Understand how to gain end-to-end visibility of a Kubernetes cluster through the collection of metrics, logs, and traces.
+  - `docs/concepts/cluster-administration/admission-webhooks-good-practices.md` — **Admission Webhook Good Practices** — Recommendations for designing and deploying admission webhooks in Kubernetes.
+  - `docs/concepts/cluster-administration/dra.md` — **Good practices for Dynamic Resource Allocation as a Cluster Admin**
+  - `docs/concepts/cluster-administration/logging.md` — **Logging Architecture**
+  - `docs/concepts/cluster-administration/compatibility-version.md` — **Compatibility Version For Kubernetes Control Plane Components**
+  - `docs/concepts/cluster-administration/system-metrics.md` — **Metrics For Kubernetes System Components**
+  - `docs/concepts/cluster-administration/kube-state-metrics.md` — **Metrics for Kubernetes Object States** — kube-state-metrics, an add-on agent to generate and expose cluster-level metrics.
+  - `docs/concepts/cluster-administration/system-logs.md` — **System Logs**
+  - `docs/concepts/cluster-administration/system-traces.md` — **Traces For Kubernetes System Components**
+  - `docs/concepts/cluster-administration/proxies.md` — **Proxies in Kubernetes**
+  - `docs/concepts/cluster-administration/flow-control.md` — **API Priority and Fairness**
+  - `docs/concepts/cluster-administration/addons.md` — **Installing Addons**
+  - `docs/concepts/cluster-administration/coordinated-leader-election.md` — **Coordinated Leader Election**
+- **Windows in Kubernetes** (`docs/concepts/windows/_index.md`, 3 pages) — Kubernetes supports nodes that run Microsoft Windows.
+  - `docs/concepts/windows/intro.md` — **Windows containers in Kubernetes**
+  - `docs/concepts/windows/user-guide.md` — **Guide for Running Windows Containers in Kubernetes**
+- **Extending Kubernetes** (`docs/concepts/extend-kubernetes/_index.md`, 8 pages) — Different ways to change the behavior of your Kubernetes cluster.
+  - **Compute, Storage, and Networking Extensions** (`docs/concepts/extend-kubernetes/compute-storage-net/_index.md`, 3 pages)
+    - `docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md` — **Network Plugins**
+    - `docs/concepts/extend-kubernetes/compute-storage-net/device-plugins.md` — **Device Plugins** — Device plugins let you configure your cluster with support for devices or resources that require vendor-specific setup, such as GPUs, NICs, FPGAs, or…
+  - **Extending the Kubernetes API** (`docs/concepts/extend-kubernetes/api-extension/_index.md`, 3 pages)
+    - `docs/concepts/extend-kubernetes/api-extension/custom-resources.md` — **Custom Resources**
+    - `docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md` — **Kubernetes API Aggregation Layer**
+  - `docs/concepts/extend-kubernetes/operator.md` — **Operator pattern**

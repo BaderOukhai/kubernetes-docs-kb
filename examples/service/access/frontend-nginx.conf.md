@@ -1,0 +1,20 @@
+# service/access/frontend-nginx.conf
+
+> Source: [https://kubernetes.io/examples/service/access/frontend-nginx.conf](https://kubernetes.io/examples/service/access/frontend-nginx.conf) · example file from the Kubernetes docs (content/en/examples)
+
+```
+# The identifier Backend is internal to nginx, and used to name this specific upstream
+upstream Backend {
+    # hello is the internal DNS name used by the backend Service inside Kubernetes
+    server hello;
+}
+
+server {
+    listen 80;
+
+    location / {
+        # The following statement will proxy traffic to the upstream named Backend
+        proxy_pass http://Backend;
+    }
+}
+```

@@ -1,0 +1,25 @@
+# dra/driver-install/example/pod.yaml
+
+> Source: [https://kubernetes.io/examples/dra/driver-install/example/pod.yaml](https://kubernetes.io/examples/dra/driver-install/example/pod.yaml) · example file from the Kubernetes docs (content/en/examples)
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod0
+  namespace: dra-tutorial
+  labels:
+    app: pod
+spec:
+  containers:
+  - name: ctr0
+    image: ubuntu:24.04
+    command: ["bash", "-c"]
+    args: ["export; trap 'exit 0' TERM; sleep 9999 & wait"]
+    resources:
+      claims:
+      - name: gpu
+  resourceClaims:
+  - name: gpu
+    resourceClaimName: some-gpu
+```
