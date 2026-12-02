@@ -13,7 +13,6 @@ Bader s'en sert pour **apprendre Kubernetes** (il vise un poste DevOps/SRE). Ré
 | `maps/<section>.md` | 1k–40k tokens | La liste complète des pages d'une section, en arbre, avec la description officielle de chaque page. `maps/reference.md` est gros : grep. |
 | `docs/<chemin>.md` | 1k–120k tokens | Les 1 553 pages de la doc. Chaque page commence par son titre, son URL kubernetes.io, son type (concept, task, tutorial, reference) et sa description. |
 | `EXAMPLES.md`, `examples/<chemin>.md` | petit | Les 429 fichiers d'exemple (YAML surtout), avec les pages qui les utilisent. |
-| `_tools/*.txt` | | Les scripts qui ont généré la base (voir « Mettre à jour »). |
 
 **Ne pas lire :** `_build.json` (métadonnées pour le code, gros).
 
@@ -48,6 +47,8 @@ Correspondance URL ↔ page : `https://kubernetes.io/docs/a/b/` = `docs/a/b.md`,
 
 La base est **générée** : ne pas modifier `docs/`, `maps/`, `00_MAP.md`, `GLOSSARY.md`, `EXAMPLES.md` ou `examples/` à la main. Pour une nouvelle version :
 
+La source de la base est le dépôt privé GitHub `BaderOukhai/kubernetes-docs-kb` (branche `main`), qui contient aussi les scripts de génération dans `_tools/` (non importés dans Progress).
+
 1. `git clone --depth 1 --filter=blob:none --sparse https://github.com/kubernetes/website.git` puis `git sparse-checkout set content/en/docs content/en/examples content/en/includes i18n data/releases layouts/shortcodes`.
-2. `python3 convert.py <website> <sortie>` (script dans `_tools/convert.py.txt`), puis `python3 build_index.py <sortie> <commit> <date>` (`_tools/build_index.py.txt`).
-3. Mettre à jour la version et le commit dans ce guide, puis réimporter.
+2. `python3 convert.py <website> <sortie>` (`_tools/convert.py.txt`), puis `python3 build_index.py <sortie> <commit> <date>` (`_tools/build_index.py.txt`).
+3. Mettre à jour la version et le commit dans ce guide, pousser le résultat dans `BaderOukhai/kubernetes-docs-kb`, puis réimporter avec `base_import` (base `kubernetes-docs`, url `https://github.com/BaderOukhai/kubernetes-docs-kb/archive/refs/heads/main.zip`, mode `replace`).
